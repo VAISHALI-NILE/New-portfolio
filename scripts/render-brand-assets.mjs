@@ -61,7 +61,7 @@ await render(
       <div style="display:flex;flex-direction:column;gap:34px">
         <div style="display:flex;align-items:center;gap:14px;font-weight:800;font-size:22px">${mark(52, 3)} Vaishali Nile</div>
         <div style="font-family:var(--font-display);font-weight:700;font-size:54px;line-height:1.04;letter-spacing:-.03em">I build digital products that make complex things feel <mark style="display:inline-block;padding:0 .18em;border-radius:.2em;background:${ROSE};color:${INK};transform:rotate(-2deg)">simple.</mark></div>
-        <div style="font-size:20px;font-weight:600;line-height:1.5;color:#4a4770">Frontend &amp; Mobile Engineer · React · Next.js · React Native<br>Meta For Data · Pune, India</div>
+        <div style="font-size:20px;font-weight:600;line-height:1.5;color:#4a4770">Frontend &amp; React Native Developer · React.js · Next.js · TypeScript<br>Meta For Data · Pune, India</div>
       </div>
       <div style="width:420px">${art}</div>
     </div>`,
