@@ -22,9 +22,8 @@
   overflow: hidden;
   padding-top: clamp(7rem, 5.5rem + 3vw, 8.5rem);
   padding-bottom: clamp(3rem, 2rem + 4vw, 5.5rem);
-  background: var(--c-cobalt);
-  color: var(--c-white);
-  --focus: var(--c-sun);
+  background: var(--c-blush);
+  color: var(--c-ink);
 }
 
 /* soft dotted texture */
@@ -32,7 +31,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgb(255 255 255 / 0.13) 1.5px, transparent 1.6px);
+  background-image: radial-gradient(rgb(23 21 59 / 0.12) 1.5px, transparent 1.6px);
   background-size: 22px 22px;
   mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
   pointer-events: none;
@@ -52,8 +51,9 @@
   gap: 0.7em;
   margin-bottom: var(--s-5);
   padding: 0.45em 1em 0.45em 0.8em;
-  border: 2px solid rgb(255 255 255 / 0.5);
+  border: var(--border);
   border-radius: var(--r-pill);
+  background: var(--c-white);
   font-weight: 700;
   font-size: var(--fs-small);
 }
@@ -79,11 +79,11 @@
   margin-top: var(--s-5);
   font-size: var(--fs-lede);
   line-height: 1.5;
-  color: rgb(255 255 255 / 0.9);
+  color: var(--c-ink-2);
 }
 
 .hero__lede strong {
-  color: var(--c-white);
+  color: var(--c-ink);
 }
 
 .hero__actions {
@@ -103,13 +103,13 @@
 }
 
 .hero__social a {
-  border-bottom: 2px solid rgb(255 255 255 / 0.35);
+  border-bottom: 2px solid rgb(23 21 59 / 0.35);
   transition: border-color var(--dur-base), color var(--dur-base);
 }
 
 .hero__social a:hover {
-  color: var(--c-sun);
-  border-color: var(--c-sun);
+  color: var(--c-cobalt);
+  border-color: var(--c-cobalt);
 }
 
 .hero__art {
@@ -125,7 +125,7 @@
   margin-top: var(--s-4);
   font-weight: 700;
   font-size: var(--fs-small);
-  color: rgb(255 255 255 / 0.85);
+  color: var(--c-ink-2);
 }
 
 .remix {
@@ -134,16 +134,16 @@
   gap: 0.5em;
   min-height: 2.6rem;
   padding: 0 1rem;
-  border: 2px solid var(--c-white);
+  border: var(--border);
   border-radius: var(--r-pill);
+  background: var(--c-white);
   font-weight: 800;
-  color: var(--c-white);
+  color: var(--c-ink);
   transition: background var(--dur-base), color var(--dur-base);
 }
 
 .remix:hover {
-  background: var(--c-white);
-  color: var(--c-cobalt);
+  background: var(--c-sun);
 }
 
 .remix span {

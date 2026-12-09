@@ -45,23 +45,6 @@
 .btn--ink { --btn-bg: var(--c-ink); --btn-fg: var(--c-white); }
 .btn--ghost-ink { --btn-bg: transparent; }
 
-/* outline on dark backgrounds: white border, white shadow */
-.btn--outline-light {
-  --btn-bg: transparent;
-  --btn-fg: var(--c-white);
-  border-color: var(--c-white);
-  box-shadow: 4px 4px 0 var(--c-white);
-}
-
-.btn--outline-light:hover {
-  box-shadow: 6px 6px 0 var(--c-white);
-  background: rgb(255 255 255 / 0.1);
-}
-
-.btn--outline-light:active {
-  box-shadow: 1px 1px 0 var(--c-white);
-}
-
 .round-btn {
   display: grid;
   place-items: center;

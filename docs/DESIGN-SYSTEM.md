@@ -11,7 +11,8 @@ hard-code a colour or size elsewhere.
 |---|---|---|
 | `--c-paper` | `#FFF8EC` | Page background |
 | `--c-ink` | `#17153B` | Text, outlines, shadows, footer |
-| `--c-cobalt` | `#2F2BFF` | Hero, mobile menu, TapTest card (white text on it) |
+| `--c-blush` | `#FFD9EA` | Hero, OG image and icons (ink text) |
+| `--c-cobalt` | `#2F2BFF` | Mobile menu, TapTest card (white text on it) |
 | `--c-coral` | `#FF6B5B` | Contact section, ChargeMate, Resume button |
 | `--c-sun` | `#FFCF3A` | Marquee, highlight `mark`, primary CTA |
 | `--c-mint` | `#2ED3A7` | Cetasika card |
@@ -20,7 +21,7 @@ hard-code a colour or size elsewhere.
 | `--c-ink-2` | `#4A4770` | Secondary text on paper |
 | `--c-live` | `#16A34A` | "Live" status dot only |
 
-Text on colour is always ink, except on cobalt and ink (white). Measured contrast (WCAG 2.1):
+Text on colour is always ink, except on cobalt and ink (white). The hero is soft pink (blush). Measured contrast (WCAG 2.1):
 
 | Pair | Ratio | | Pair | Ratio |
 |---|---|---|---|---|
@@ -29,6 +30,7 @@ Text on colour is always ink, except on cobalt and ink (white). Measured contras
 | white / cobalt | 7.2 | | ink / lilac | 9.4 |
 | ink / sun | 11.8 | | white / ink | 17.4 |
 | sun / cobalt | 4.9 (large text and marks only) | | ink / pink | 9.0 |
+| ink / blush | 13.6 | | ink-2 / blush | 6.7 |
 
 ## Type
 
