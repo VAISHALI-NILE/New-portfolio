@@ -561,10 +561,15 @@
 
 /* ===================== Work cards ===================== */
 
+/* 6-column track: wide cards take the full row, the rest sit two to a row */
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--gap);
+}
+
+.cards > .card {
+  grid-column: span 3;
 }
 
 .card {
@@ -604,8 +609,8 @@
   padding: clamp(1.25rem, 1rem + 1vw, 2rem);
 }
 
-.card--wide {
-  grid-column: span 3;
+.cards > .card--wide {
+  grid-column: 1 / -1;
 }
 
 .card--wide .card__body {
@@ -926,6 +931,70 @@
   background: rgb(23 21 59 / 0.18);
 }
 
+/* ---- Whiskk Avenue: screenshot with a motion badge, and a list of the animations ---- */
+
+.card__media--shot {
+  min-height: 0;
+}
+
+.card__media--shot .card__shot {
+  box-shadow: 5px 5px 0 var(--c-ink);
+  transform: rotate(1.5deg);
+}
+
+.card__media .badge--motion {
+  top: -0.9rem;
+  left: -0.6rem;
+  bottom: auto;
+  right: auto;
+  background: var(--c-pink);
+  transform: rotate(-6deg);
+}
+
+.motion-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+  width: 100%;
+  max-width: 32rem;
+}
+
+.motion-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.5em 0.75em;
+  border: var(--border);
+  border-radius: var(--r-s);
+  background: var(--c-white);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.78rem;
+  box-shadow: 2px 2px 0 var(--c-ink);
+}
+
+.motion-list li::before {
+  content: "";
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  background: var(--c-violet);
+  -webkit-mask: var(--sparkle) center / contain no-repeat;
+  mask: var(--sparkle) center / contain no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover .motion-list li::before {
+    animation: doodle-spin 2.4s linear infinite;
+  }
+}
+
+@media (max-width: 520px) {
+  .motion-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ---- AI QA platform: pipeline ---- */
 
 .card__media--flow {
@@ -986,12 +1055,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .card--wide {
-    grid-column: span 2;
-  }
-
-  .cards > .card:last-child {
-    grid-column: span 2;
+  .cards > .card {
+    grid-column: span 1;
   }
 }
 
@@ -1000,8 +1065,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .card--wide,
-  .cards > .card:last-child {
+  .cards > .card,
+  .cards > .card--wide {
     grid-column: auto;
   }
 
@@ -1015,6 +1080,7 @@
 
   .card__media--flow,
   .card__media--wf,
+  .card__media--shot,
   .card__media--phones {
     order: -1;
   }
