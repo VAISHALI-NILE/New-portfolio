@@ -68,7 +68,7 @@
   padding: 0 0.18em 0.04em;
   margin-top: 0.08em;
   border-radius: 0.2em;
-  background: var(--c-sun);
+  background: var(--c-rose);
   color: var(--c-ink);
   transform: rotate(-2.5deg);
   box-shadow: 0.07em 0.07em 0 var(--c-ink);
@@ -108,8 +108,7 @@
 }
 
 .hero__social a:hover {
-  color: var(--c-cobalt);
-  border-color: var(--c-cobalt);
+  border-color: var(--c-rose);
 }
 
 .hero__art {
@@ -143,7 +142,7 @@
 }
 
 .remix:hover {
-  background: var(--c-sun);
+  background: var(--c-pink);
 }
 
 .remix span {
@@ -165,7 +164,7 @@
   padding: clamp(10px, 1.4vw, 18px);
   border: 3px solid var(--c-ink);
   border-radius: var(--r-l);
-  background: var(--c-paper);
+  background: var(--c-white);
   box-shadow: 10px 10px 0 var(--c-ink);
 }
 
@@ -350,27 +349,13 @@
   border: var(--border);
   border-radius: var(--r-m);
   background: var(--c-white);
-  aspect-ratio: 16 / 10;
 }
 
+/* screenshots are shown whole, exactly as captured: fitted, never cropped */
 .card__shot img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  transition: transform var(--dur-slow) var(--ease-out);
-}
-
-.card:hover .card__shot img {
-  transform: scale(1.04);
-}
-
-.card__shot--dark {
-  background: #110b2a;
-}
-
-.card__shot--dark img {
-  object-position: center;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
 }
 
 /* ---- Cetasika: drawn phones (no app screens shown) ---- */
@@ -600,8 +585,8 @@
 .mini img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
+  object-fit: contain;
+  background: var(--c-white);
   border-bottom: var(--border);
 }
 

@@ -8,7 +8,8 @@
   /* ---- Colour: palette ---- */
   --c-paper: #fff8ec;       /* page background — warm white */
   --c-ink: #17153b;         /* text & dark blocks — deep indigo */
-  --c-blush: #ffd9ea;       /* hero — ink text */
+  --c-blush: #ffd9ea;       /* hero background — ink text */
+  --c-rose: #ff5c93;        /* hero accent — ink text (6.0:1) */
   --c-cobalt: #2f2bff;      /* TapTest, mobile menu — white text (7.2:1) */
   --c-coral: #ff6b5b;       /* contact, ChargeMate — ink text */
   --c-sun: #ffcf3a;         /* marquee, highlights, Learning Pod — ink text */

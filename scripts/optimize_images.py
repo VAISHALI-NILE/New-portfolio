@@ -12,7 +12,7 @@ SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "src-images")
 OUT = Path(__file__).resolve().parent.parent / "src" / "assets" / "images"
 MAP = {
     "work/learning-pod": "pr-5-img.png",
-    "work/chargemate": "chargemate-howtocharge.png",  # captured from the ChargeMate-Frontend source (/howtocharge)
+    "work/chargemate": "pr-2-img.png",
     "work/jaadu": "pr-4-img.png",
     "work/one-o-eight": "pr-10-img.png",
     "work/whiskk-avenue": "pr-9-img.png",
@@ -21,8 +21,8 @@ MAP = {
     "work/serene-beauty": "pr-1-img.png",
 }
 WIDTHS = (900, 1600)
-# trim black letterbox bands from the JAADU mockup
-CROPS = {"work/jaadu": (0, 162, 1876, 1150)}
+# Screenshots are used exactly as they appear in the old portfolio repo's
+# img/ folder (now v1/img/ in the portfolio repo): only resized, never cropped.
 
 
 def export(img, dest, width, quality=78):
@@ -39,9 +39,8 @@ for name, file in MAP.items():
     if not path.exists():
         print("skip (missing)", path)
         continue
-    img = Image.open(path).convert("RGB")
-    if name in CROPS:
-        img = img.crop(CROPS[name])
+    img = Image.open(path)
+    img = img.convert("RGBA" if img.mode in ("RGBA", "LA", "P") else "RGB")  # keep transparency
     for w in WIDTHS:
         size = export(img, OUT / f"{name}-{w}.webp", w)
         print(f"{name}-{w}.webp", size)

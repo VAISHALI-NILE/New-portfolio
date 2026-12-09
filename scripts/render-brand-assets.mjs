@@ -35,7 +35,7 @@ await page.waitForSelector("[data-blocks] > *");
 const art = await page.$eval("[data-blocks]", (el) => el.outerHTML);
 const css = await page.$eval('link[rel="stylesheet"]', (l) => l.href);
 
-const INK = "#17153b", BLUSH = "#ffd9ea", SUN = "#ffcf3a";
+const INK = "#17153b", BLUSH = "#ffd9ea", ROSE = "#ff5c93";
 const shell = (body, w, h, bg = BLUSH) => `<!doctype html><html><head><link rel="stylesheet" href="${css}">
 <style>html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden;background:${bg}}body::before{display:none}</style>
 </head><body>${body}</body></html>`;
@@ -52,7 +52,7 @@ async function render(html, w, h, file, scale = 1) {
 }
 
 const mark = (size, border) =>
-  `<span style="display:inline-flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;box-sizing:border-box;border:${border}px solid ${INK};border-radius:50%;background:${SUN};color:${INK};font-family:var(--font-display);font-weight:800;font-size:${size * 0.4}px;letter-spacing:-.04em;line-height:1">vn</span>`;
+  `<span style="display:inline-flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;box-sizing:border-box;border:${border}px solid ${INK};border-radius:50%;background:${ROSE};color:${INK};font-family:var(--font-display);font-weight:800;font-size:${size * 0.4}px;letter-spacing:-.04em;line-height:1">vn</span>`;
 
 // ---- Open Graph 1200×630 ----
 await render(
@@ -60,7 +60,7 @@ await render(
     `<div style="display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:48px;height:630px;padding:0 64px 0 72px;box-sizing:border-box;font-family:var(--font-sans);color:${INK}">
       <div style="display:flex;flex-direction:column;gap:34px">
         <div style="display:flex;align-items:center;gap:14px;font-weight:800;font-size:22px">${mark(52, 3)} Vaishali Nile</div>
-        <div style="font-family:var(--font-display);font-weight:700;font-size:54px;line-height:1.04;letter-spacing:-.03em">I build digital products that make complex things feel <mark style="display:inline-block;padding:0 .18em;border-radius:.2em;background:${SUN};color:${INK};transform:rotate(-2deg)">simple.</mark></div>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:54px;line-height:1.04;letter-spacing:-.03em">I build digital products that make complex things feel <mark style="display:inline-block;padding:0 .18em;border-radius:.2em;background:${ROSE};color:${INK};transform:rotate(-2deg)">simple.</mark></div>
         <div style="font-size:20px;font-weight:600;line-height:1.5;color:#4a4770">Frontend &amp; Mobile Engineer · React · Next.js · React Native<br>Meta For Data · Pune, India</div>
       </div>
       <div style="width:420px">${art}</div>

@@ -215,7 +215,7 @@
   height: 2.6rem;
   border: var(--border);
   border-radius: 50%;
-  background: var(--c-sun);
+  background: var(--c-rose);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 0.95rem;
@@ -225,7 +225,7 @@
 
 .logo:hover .logo__mark {
   transform: rotate(-12deg) scale(1.08);
-  background: var(--c-coral);
+  background: var(--c-pink);
 }
 
 .site-nav ul {
@@ -259,7 +259,8 @@
   padding: 0 1rem;
   border: var(--border);
   border-radius: var(--r-pill);
-  background: var(--c-sun);
+  background: var(--c-ink);
+  color: var(--c-white);
   font-weight: 800;
   font-size: var(--fs-small);
 }
@@ -355,7 +356,8 @@
 .marquee {
   overflow: hidden;
   border-block: var(--border);
-  background: var(--c-sun);
+  background: var(--c-ink);
+  color: var(--c-white);
 }
 
 .marquee__track {
@@ -382,8 +384,7 @@
 
 .marquee li::after {
   content: "✦";
-  color: var(--c-coral);
-  -webkit-text-stroke: 1.5px var(--c-ink);
+  color: var(--c-rose);
 }
 
 @media (prefers-reduced-motion: no-preference) {

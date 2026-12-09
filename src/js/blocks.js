@@ -7,25 +7,23 @@
  * If the container has data-hero-media, that image is shown instead.
  */
 
+// The hero keeps to one colour family (berry pinks and lilac) anchored by ink.
 const COLORS = {
   ink: "var(--c-ink)",
-  paper: "var(--c-paper)",
   white: "var(--c-white)",
-  cobalt: "var(--c-cobalt)",
-  coral: "var(--c-coral)",
-  sun: "var(--c-sun)",
-  mint: "var(--c-mint)",
-  lilac: "var(--c-lilac)",
+  blush: "var(--c-blush)",
   pink: "var(--c-pink)",
+  rose: "var(--c-rose)",
+  lilac: "var(--c-lilac)",
 };
 const SHAPES = ["circle", "quarter", "half", "pill", "square", "diamond", "leaf", "ring"];
 
 // The designed starting composition: [shape, foreground, background]
 const START = [
-  ["quarter", "coral", "sun"], ["circle", "ink", "paper"], ["half", "sun", "cobalt"], ["leaf", "mint", "ink"],
-  ["pill", "cobalt", "lilac"], ["ring", "coral", "white"], ["diamond", "ink", "mint"], ["circle", "sun", "coral"],
-  ["square", "sun", "ink"], ["leaf", "lilac", "cobalt"], ["quarter", "ink", "pink"], ["half", "coral", "lilac"],
-  ["circle", "mint", "lilac"], ["pill", "white", "coral"], ["ring", "ink", "sun"], ["quarter", "cobalt", "mint"],
+  ["quarter", "rose", "pink"], ["circle", "ink", "blush"], ["half", "pink", "ink"], ["leaf", "lilac", "rose"],
+  ["pill", "ink", "lilac"], ["ring", "rose", "blush"], ["diamond", "white", "ink"], ["circle", "lilac", "pink"],
+  ["square", "pink", "rose"], ["leaf", "ink", "blush"], ["quarter", "white", "lilac"], ["half", "rose", "ink"],
+  ["circle", "rose", "lilac"], ["pill", "white", "pink"], ["ring", "ink", "pink"], ["quarter", "lilac", "ink"],
 ];
 
 const pick = (list, not) => {
@@ -45,8 +43,8 @@ function paint(cell, [shape, fg, bg]) {
 
 function randomTile(prev) {
   const keys = Object.keys(COLORS);
-  // never use the board's own cream as a tile background — it reads as a gap
-  const bg = pick(keys.filter((k) => k !== "paper"), prev?.dataset.bg);
+  // never use the board's own white as a tile background — it reads as a gap
+  const bg = pick(keys.filter((k) => k !== "white"), prev?.dataset.bg);
   return [pick(SHAPES, prev?.dataset.shape), pick(keys, bg), bg];
 }
 
