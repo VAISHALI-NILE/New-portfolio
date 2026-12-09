@@ -1,67 +1,79 @@
-# Design system — "The Digital Product Atelier"
+# Design system — "Bold & colourful"
 
-Editorial, Swiss-grid, quietly luxurious. Strong serif headlines, a precise sans for everything
-functional, hairline rules instead of boxes, and one accent colour used sparingly.
-All values live in `src/styles/tokens.css`; never hard-code a colour or size elsewhere.
+Bright, playful and confident: flat colour blocks, thick ink outlines, chunky offset shadows and
+rounded shapes, with a chunky display face for headlines. Every section has its own colour so the
+page reads as a sequence of bold panels. All values live in `src/styles/tokens.css`; don't
+hard-code a colour or size elsewhere.
 
 ## Colour
 
 | Token | Value | Use |
 |---|---|---|
-| `--c-ivory` | `#F5F1E9` | Page background |
-| `--c-ink` | `#191B1D` | Primary text, solid buttons, the closing contact section |
-| `--c-terracotta` | `#C85B43` | Accent for **large** type (italic headline words), marks and fills. 3.7:1 on ivory, so never body text |
-| `--c-accent-ink` | `#A54530` | Accent for **small** text, links on hover, focus ring (5.3:1) |
-| `--c-stone` | `#D9D6CC` | Secondary surface (typographic plates) |
-| `--c-ink-2` / `--c-ink-3` | `#4C4F53` / `#6A6D70` | Secondary / tertiary text (7.3:1 / 4.6:1) |
-| `--c-line` / `--c-line-strong` | ink at 14% / 32% | Hairline rules — the main structural device |
+| `--c-paper` | `#FFF8EC` | Page background |
+| `--c-ink` | `#17153B` | Text, outlines, shadows, footer |
+| `--c-cobalt` | `#2F2BFF` | Hero, mobile menu, TapTest card (white text on it) |
+| `--c-coral` | `#FF6B5B` | Contact section, ChargeMate, Resume button |
+| `--c-sun` | `#FFCF3A` | Marquee, highlight `mark`, primary CTA |
+| `--c-mint` | `#2ED3A7` | Cetasika card |
+| `--c-lilac` | `#C3B4FF` | About section, JAADU card |
+| `--c-pink` | `#FF9CCF` | Small accents in the hero blocks |
+| `--c-ink-2` | `#4A4770` | Secondary text on paper |
+| `--c-live` | `#16A34A` | "Live" status dot only |
 
-Dark sections (`.contact`, `.site-footer`) re-map the semantic tokens (`--fg`, `--fg-muted`,
-`--accent-text`, `--c-line`) so every component works on ink without new classes.
-All pairings were checked to WCAG 2.1 AA.
+Text on colour is always ink, except on cobalt and ink (white). Measured contrast (WCAG 2.1):
+
+| Pair | Ratio | | Pair | Ratio |
+|---|---|---|---|---|
+| ink / paper | 16.5 | | ink / coral | 6.2 |
+| ink-2 / paper | 8.2 | | ink / mint | 9.1 |
+| white / cobalt | 7.2 | | ink / lilac | 9.4 |
+| ink / sun | 11.8 | | white / ink | 17.4 |
+| sun / cobalt | 4.9 (large text and marks only) | | ink / pink | 9.0 |
 
 ## Type
 
-- **Instrument Serif** (400 + italic): display, section titles, case-study titles, index rows,
-  big numbers. Italic + terracotta marks *one* word per headline — never more.
-- **Manrope Variable**: body, navigation, labels, data.
-- Eyebrows/labels: 12px, 600–700, uppercase, `0.14em` tracking.
-- Scale is fluid (`clamp`) from 360px to 1440px: `--fs-display`, `--fs-h2`, `--fs-h3`, `--fs-lede`,
-  `--fs-body`, `--fs-small`, `--fs-micro`, plus `--fs-mega` for the contact headline.
+- **Unbounded Variable** (700–800): hero, section titles, card and case-study titles, logo mark.
+  Tight tracking (`-0.03em`). One word per headline may be highlighted with a tilted sun `mark`.
+- **Plus Jakarta Sans Variable**: body, navigation, labels, buttons.
+- Fluid scale (`clamp`): `--fs-hero`, `--fs-mega`, `--fs-h2`, `--fs-card`, `--fs-lede`,
+  `--fs-body`, `--fs-small`.
+- Both fonts are self-hosted through Fontsource (no third-party requests).
 
-## Grid & space
+## Shape & space
 
-- 12 columns, max width 1440px (`--container`), fluid page margin `--gutter`, column gap `--col-gap`.
-- Recurring composition: a **3–4 column meta rail** (index number, label, facts table) next to an
-  **8-column content field**. Case studies alternate the rail left/right (`.case--flip`).
-- 4px spacing scale `--s-1` … `--s-11`; sections breathe with `--section-space` (80–160px).
+- Outline `--border` (2px ink) and offset shadow `--pop` (5px 5px 0 ink) on cards, buttons,
+  pills and dialogs; hover lifts to `--pop-hover`.
+- Radii `--r-s`, `--r-m`, `--r-l`, `--r-pill`. Spacing `--s-1` … `--s-9`, sections use
+  `--section-space`. Content width `--wrap` (78rem).
 
 ## Components
 
 | Component | Class | Notes |
 |---|---|---|
-| Button | `.btn` + `--solid` / `--ghost` / `--sm` | Pill; fill sweeps up on hover; arrow nudges |
-| Text link | `.link-arrow` | Underline draws in on hover |
-| Section header | `.section-head` + `.section-index` | `01 — Label` rail + serif H2 |
-| Facts table | `.case__facts`, `.about__now`, `.hero__meta` | `dt`/`dd` rows separated by hairlines |
-| Case study | `.case` | Meta rail · visual · summary + points |
-| Screenshot frame | `.shot` | Real screenshots only; 6px radius, hairline + soft plate shadow |
-| Typographic plate | `.plate--device`, `.plate--pipeline` | For work that can't show screens — never fake UI |
-| Index | `.index__row` | "More work" list; desktop shows a cursor-following preview, touch shows a thumbnail |
-| Pill | `.pill`, `.pill--live` | Status only |
+| Button | `.btn` + `--sun` / `--coral` / `--ink` / `--ghost-ink` / `--outline-light` / `--sm` | Chunky pill with offset shadow; presses in on click |
+| Round button | `.round-btn` | Scroller arrows, dialog close |
+| Header | `.site-header` | Floating pill; hides on scroll down, returns on scroll up |
+| Marquee | `.marquee` | Tech list strip; only animates when motion is allowed |
+| Project card | `.card` + `--mint/--cobalt/--sun/--coral/--lilac`, `--wide`, `--flip` | Whole card opens a case-study dialog |
+| Case study | `dialog.case` | Native modal: Escape, backdrop click, focus returns to the card |
+| Mini card | `.mini` | "More work" horizontal scroller with snap points |
+| Job | `.job--ink`, `.job--sun` | Experience panels |
+| Toolbox | `.stack`, `.tabs`, `.tools` | Category filter using `aria-pressed` |
+| Badge / sticker / chip | `.badge`, `.sticker`, `.chips` | Status and labels |
 
 ## Motion
 
-- `data-reveal`: fade and 18px rise, 800ms, staggered 70ms between siblings. Only hidden when JS
-  runs **and** the user allows motion.
-- Hover: 160–320ms, `--ease-out`. Nothing loops except the status pulse and the hero's slow
-  dashed "data flow" lines.
-- `prefers-reduced-motion: reduce` zeroes every duration, disables parallax, smooth scroll and loops.
+- `data-reveal`: fade and rise with a springy ease, staggered between siblings.
+- Hero blocks: "Remix" button re-rolls the shapes; one tile changes every 2.6s while the hero is
+  visible and the tab is active.
+- Hover: lifts, tilts and small wiggles, 150–700ms.
+- `prefers-reduced-motion: reduce` zeroes every duration and stops the marquee, auto-shuffle and
+  reveals.
 
 ## Imagery rules
 
 1. Project visuals are **real screenshots** (`src/assets/images/work`, WebP at 900/1600w via
    `scripts/optimize_images.py`). No AI-generated UI, logos or client work.
-2. Confidential work uses a typographic plate plus a caption saying why there are no screens.
-3. Atmospheric art (the hero plate) may be generative or AI-rendered: see the README for how to
-   swap in a rendered artwork.
+2. Work that can't show screens (Cetasika, TapTest) uses an abstract illustration or a flow
+   diagram that is clearly not a UI, plus a note saying why.
+3. Decorative art (hero blocks, OG image) is generated from shapes in code.

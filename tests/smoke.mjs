@@ -85,6 +85,23 @@ try {
     }
 
     if (vp.name === "desktop") {
+      // case-study dialogs open, trap focus, close on Escape and return focus
+      const openers = await page.$$eval("[data-open]", (bs) => bs.map((b) => b.dataset.open));
+      for (const id of openers) {
+        await page.click(`[data-open="${id}"]`);
+        if (!(await page.locator(`#${id}`).isVisible())) fail(`dialog ${id} did not open`);
+        await page.keyboard.press("Escape");
+        if (await page.locator(`#${id}`).isVisible()) fail(`dialog ${id} did not close on Escape`);
+        const back = await page.evaluate((i) => document.activeElement?.dataset.open === i, id);
+        if (!back) fail(`focus not returned after closing ${id}`);
+      }
+
+      // toolbox filter
+      await page.click('[data-filter="mo"]');
+      const visible = await page.$$eval("[data-stack-list] li", (lis) => lis.filter((l) => !l.hidden).map((l) => l.dataset.cat));
+      if (!visible.length || visible.some((c) => c !== "mo")) fail("stack filter did not filter to Mobile");
+      await page.click('[data-filter="all"]');
+
       // anchors resolve
       const missing = await page.$$eval('a[href^="#"]', (as) =>
         as.map((a) => a.getAttribute("href")).filter((h) => h.length > 1 && !document.querySelector(h)),

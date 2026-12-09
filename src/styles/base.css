@@ -9,7 +9,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + var(--s-4));
+  scroll-padding-top: 6rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -24,24 +24,10 @@ body {
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  font-feature-settings: "ss01", "cv11";
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  overflow-x: hidden;
-}
-
-/* Faint paper grain — one fixed layer, no images */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 100;
-  opacity: 0.35;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  overflow-x: clip;
 }
 
 h1,
@@ -64,9 +50,7 @@ ol {
 }
 
 img,
-svg,
-video,
-canvas {
+svg {
   display: block;
   max-width: 100%;
   height: auto;
@@ -86,26 +70,22 @@ button {
   cursor: pointer;
 }
 
-em {
-  font-style: italic;
-}
-
 ::selection {
-  background: var(--c-terracotta);
-  color: var(--c-ivory);
+  background: var(--c-sun);
+  color: var(--c-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
-  border-radius: var(--radius-s);
+  border-radius: 6px;
 }
 
 /* ===================== Utilities ===================== */
 
-.container {
+.wrap {
   width: 100%;
-  max-width: var(--container);
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -122,88 +102,73 @@ em {
   border: 0;
 }
 
-.muted {
-  color: var(--fg-subtle);
-}
-
 .skip-link {
   position: absolute;
   left: var(--s-4);
   top: -100px;
   z-index: 200;
   padding: var(--s-3) var(--s-4);
-  background: var(--fg);
-  color: var(--bg);
-  font-weight: 600;
-  border-radius: var(--radius-m);
+  background: var(--c-sun);
+  color: var(--c-ink);
+  font-weight: 700;
+  border: var(--border);
+  border-radius: var(--r-s);
 }
 
 .skip-link:focus {
   top: var(--s-4);
 }
 
-/* ===================== Type primitives ===================== */
+/* ===================== Type ===================== */
 
-.display,
-.h2,
-.h3 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: var(--tracking-display);
+.section-title,
+.hero__title,
+.card__title,
+.case__title,
+.contact__title,
+.job__company {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
   text-wrap: balance;
 }
 
-.display {
-  font-size: var(--fs-display);
-  line-height: var(--lh-tight);
-}
-
-.h2 {
+.section-title {
   font-size: var(--fs-h2);
-  line-height: 1.02;
 }
 
-.h3 {
-  font-size: var(--fs-h3);
-  line-height: 1.05;
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: var(--s-4);
+  font-weight: 700;
+  font-size: var(--fs-small);
 }
 
-.display em,
-.h2 em,
-.h3 em,
-.contact__title em {
-  color: var(--accent);
-}
-
-.lede {
-  font-size: var(--fs-lede);
-  line-height: 1.5;
-  color: var(--fg);
-  text-wrap: pretty;
-}
-
-.eyebrow {
-  font-size: var(--fs-micro);
-  font-weight: 600;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--fg-muted);
+.kicker::before {
+  content: "";
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 50%;
+  background: var(--kicker-dot, var(--c-coral));
+  border: 2px solid currentColor;
 }
 
 p {
   text-wrap: pretty;
 }
 
-/* ===================== Reveal motion ===================== */
-/* Only hidden when JS is running AND the user allows motion. */
+/* ===================== Reveal ===================== */
 
 @media (prefers-reduced-motion: no-preference) {
   .js [data-reveal] {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(24px) scale(0.98);
     transition:
       opacity var(--dur-slow) var(--ease-out),
-      transform var(--dur-slow) var(--ease-out);
+      transform var(--dur-slow) var(--ease-spring);
     transition-delay: var(--reveal-delay, 0ms);
   }
 
