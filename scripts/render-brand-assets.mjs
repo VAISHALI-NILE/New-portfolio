@@ -1,6 +1,6 @@
 /**
  * Renders favicons and the Open Graph image with the site's real fonts and
- * hero blocks. Run after `npm run build`:   node scripts/render-brand-assets.mjs
+ * hero scene. Run after `npm run build`:   node scripts/render-brand-assets.mjs
  * Outputs to public/ (commit the results).
  */
 import http from "node:http";
@@ -29,15 +29,23 @@ await new Promise((r) => server.listen(0, r));
 const origin = `http://localhost:${server.address().port}`;
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ reducedMotion: "reduce" });
+const page = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
 await page.goto(origin + "/", { waitUntil: "networkidle" });
-await page.waitForSelector("[data-blocks] > *");
-const art = await page.$eval("[data-blocks]", (el) => el.outerHTML);
+await page.evaluate(() => document.fonts.ready);
+// the hero's "code in, app out" scene, captured as it renders on the site
+await page.addStyleTag({ content: ".hero::before{display:none}" });
+const box = await (await page.$("[data-studio]")).boundingBox();
+const pad = 24; // room for the rotated phone and its offset shadow
+const artPng = await page.screenshot({
+  omitBackground: true,
+  clip: { x: box.x - pad, y: box.y - pad, width: box.width + pad * 2, height: box.height + pad + 12 },
+});
+const art = `<img src="data:image/png;base64,${artPng.toString("base64")}" alt="" style="display:block;width:100%">`;
 const css = await page.$eval('link[rel="stylesheet"]', (l) => l.href);
 
 const INK = "#17153b", BLUSH = "#ffd9ea", ROSE = "#ff5c93";
 const shell = (body, w, h, bg = BLUSH) => `<!doctype html><html><head><link rel="stylesheet" href="${css}">
-<style>html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden;background:${bg}}body::before{display:none}</style>
+<style>html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden;background:${bg}}body{zoom:1!important}body::before{display:none}</style>
 </head><body>${body}</body></html>`;
 
 async function render(html, w, h, file, scale = 1) {
@@ -61,9 +69,9 @@ await render(
       <div style="display:flex;flex-direction:column;gap:34px">
         <div style="display:flex;align-items:center;gap:14px;font-weight:800;font-size:22px">${mark(52, 3)} Vaishali Nile</div>
         <div style="font-family:var(--font-display);font-weight:700;font-size:54px;line-height:1.04;letter-spacing:-.03em">I build digital products that make complex things feel <mark style="display:inline-block;padding:0 .18em;border-radius:.2em;background:${ROSE};color:${INK};transform:rotate(-2deg)">simple.</mark></div>
-        <div style="font-size:20px;font-weight:600;line-height:1.5;color:#4a4770">Frontend &amp; React Native Developer · React.js · Next.js · TypeScript<br>Meta For Data · Pune, India</div>
+        <div style="font-size:20px;font-weight:600;line-height:1.5;color:#4a4770">Frontend &amp; React Native Developer<br>Meta For Data · Pune, India</div>
       </div>
-      <div style="width:420px">${art}</div>
+      <div style="width:470px">${art}</div>
     </div>`,
     1200,
     630,

@@ -32,7 +32,7 @@ npm test           # serves dist/ under /portfolio/ and checks it in Chromium (n
 index.html                 all content (static, SEO-friendly)
 src/main.js                entry: fonts, styles, behaviours
 src/styles/                tokens.css · base.css · components.css · sections.css
-src/js/blocks.js           hero shape-block grid (remix button, slow auto-shuffle) + media slot
+src/js/studio.js           hero scene: editor retypes a prop, the phone re-renders ("Code in, app out")
 src/js/navigation.js       floating header, accessible mobile menu, active-section nav
 src/js/interactions.js     reveal, marquee, case-study dialogs, "More work" scroller,
                            toolbox filter, copy email, local time
@@ -52,8 +52,9 @@ docs/DESIGN-SYSTEM.md      tokens, grid, components, motion, imagery rules
 - **Projects**: each card in `#work` opens a `<dialog class="case">` through
   `data-open="dlg-…"`; add or edit the matching dialog at the end of `index.html`.
 - **Toolbox**: add an `<li data-cat="fe|mo|be|db|qa|tl">` to `[data-stack-list]`.
-- **Hero artwork**: the shape grid is set in `START` in `src/js/blocks.js`. To show a rendered
-  image instead, put it in `public/hero/` and set `data-hero-media="hero/art.webp"` on `.blocks`.
+- **Hero artwork**: the code-to-app scene is plain HTML in `.studio` (index.html) with its steps in
+  `STEPS` in `src/js/studio.js`.
+- **Overall scale**: `body { zoom }` in `src/styles/base.css` (80% desktop, 90% tablet, 100% phone).
 - **OG image / favicons**: after `npm run build`, run `node scripts/render-brand-assets.mjs`.
 
 ## Deploy

@@ -51,6 +51,17 @@
     </script>
   </head>
   <body>
+    <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="i-arrow-d" viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></symbol>
+      <symbol id="i-arrow-u" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z" fill="currentColor"/></symbol>
+    </svg>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- ============ Header ============ -->
@@ -70,7 +81,7 @@
           </ul>
         </nav>
 
-        <a class="btn btn--ink btn--sm site-header__cta" href="resume/Vaishali-Nile-Resume.pdf" download>Resume ↓</a>
+        <a class="btn btn--ink btn--sm site-header__cta" href="resume/Vaishali-Nile-Resume.pdf" download>Resume <svg class="ic ic--d" aria-hidden="true"><use href="#i-arrow-d"></use></svg></a>
 
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
           <span class="menu-toggle__label">Menu</span>
@@ -88,9 +99,9 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
         <div class="mobile-menu__foot">
-          <a class="btn btn--ink" href="resume/Vaishali-Nile-Resume.pdf" download>Download resume ↓</a>
-          <a href="https://www.linkedin.com/in/vaishali-nile/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://github.com/VAISHALI-NILE" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn btn--ink" href="resume/Vaishali-Nile-Resume.pdf" download>Download resume <svg class="ic ic--d" aria-hidden="true"><use href="#i-arrow-d"></use></svg></a>
+          <a href="https://www.linkedin.com/in/vaishali-nile/" target="_blank" rel="noopener">LinkedIn <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+          <a href="https://github.com/VAISHALI-NILE" target="_blank" rel="noopener">GitHub <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
         </div>
       </nav>
     </div>
@@ -115,28 +126,70 @@
             </p>
 
             <div class="hero__actions" data-reveal>
-              <a class="btn btn--ink" href="#work">Explore My Work <span aria-hidden="true">→</span></a>
-              <a class="btn" href="resume/Vaishali-Nile-Resume.pdf" download>Download Resume <span aria-hidden="true">↓</span></a>
+              <a class="btn btn--ink" href="#work">Explore My Work <svg class="ic ic--r" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a>
+              <a class="btn" href="resume/Vaishali-Nile-Resume.pdf" download>Download Resume <svg class="ic ic--d" aria-hidden="true"><use href="#i-arrow-d"></use></svg></a>
             </div>
 
             <ul class="hero__social" aria-label="Profiles" data-reveal>
-              <li><a href="https://github.com/VAISHALI-NILE" target="_blank" rel="noopener">GitHub ↗</a></li>
-              <li><a href="https://www.linkedin.com/in/vaishali-nile/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+              <li><a href="https://github.com/VAISHALI-NILE" target="_blank" rel="noopener">GitHub <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a></li>
+              <li><a href="https://www.linkedin.com/in/vaishali-nile/" target="_blank" rel="noopener">LinkedIn <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a></li>
               <li><a href="mailto:vaishalinile896@gmail.com">vaishalinile896@gmail.com</a></li>
             </ul>
           </div>
 
           <figure class="hero__art" data-reveal>
             <!--
-              Interactive "building blocks" artwork (src/js/blocks.js).
-              To use a rendered artwork instead, set data-hero-media="hero/art.webp".
+              "Code in, app out": a code editor types a React Native component and the phone
+              renders it live (src/js/studio.js). Purely illustrative — not a real product screen.
             -->
-            <div class="blocks" data-blocks aria-hidden="true"></div>
+            <div class="studio" data-studio aria-hidden="true">
+              <div class="studio__stage">
+                <div class="editor">
+                  <div class="editor__bar">
+                    <span class="editor__dots"><i></i><i></i><i></i></span>
+                    <span class="editor__file">FocusCard.tsx</span>
+                  </div>
+<pre class="editor__code"><code><span class="t-k">export function</span> <span class="t-f">FocusCard</span>() {
+  <span class="t-k">return</span> (
+    &lt;<span class="t-t">Card</span> <span class="t-a">accent</span>=<span class="t-s">"<span data-studio-accent>rose</span>"</span> <span class="t-a">radius</span>={<span class="t-n">24</span>}&gt;
+      &lt;<span class="t-t">Title</span>&gt;Focus session&lt;/<span class="t-t">Title</span>&gt;
+      &lt;<span class="t-t">Progress</span> <span class="t-a">value</span>={<span class="t-n" data-studio-value>0.72</span>} /&gt;
+    &lt;/<span class="t-t">Card</span>&gt;
+  );
+}</code></pre>
+                </div>
+
+                <div class="terminal">
+                  <p><span class="terminal__prompt">$</span> eas build -p all</p>
+                  <p class="terminal__ok"><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg> iOS · Android ready</p>
+                </div>
+
+                <div class="device">
+                  <div class="device__screen" data-studio-screen>
+                    <div class="device__status"><span>9:41</span><span class="device__icons"><i></i><i></i><i></i></span></div>
+                    <p class="device__hello">Good morning</p>
+                    <p class="device__h">Today</p>
+                    <div class="ui-card">
+                      <span class="ui-card__title">Focus session</span>
+                      <span class="ui-card__sub">25 min · deep work</span>
+                      <span class="ui-progress"><i data-studio-bar></i></span>
+                    </div>
+                    <div class="ui-row"><i></i><span><b></b><b></b></span></div>
+                    <div class="ui-row"><i></i><span><b></b><b></b></span></div>
+                    <div class="device__tabs"><i class="is-on"></i><i></i><i></i><i></i></div>
+                  </div>
+                  <span class="toast" data-studio-toast>
+                    <svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg> Fast Refresh
+                  </span>
+                </div>
+
+              </div>
+            </div>
             <figcaption class="hero__art-caption">
-              <button class="remix" type="button" data-remix>
-                <span aria-hidden="true">✦</span> Remix the blocks
+              <button class="studio__btn" type="button" data-studio-next>
+                <svg class="ic" aria-hidden="true"><use href="#i-sparkle"></use></svg> Change the accent
               </button>
-              <span>Small parts, one product.</span>
+              <span>Code in, app out.</span>
             </figcaption>
           </figure>
         </div>
@@ -172,9 +225,9 @@
                   <li>React Native</li><li>Expo</li><li>TypeScript</li>
                 </ul>
                 <div class="card__actions">
-                  <button class="card__open" type="button" data-open="dlg-cetasika" aria-haspopup="dialog">Read case study <span aria-hidden="true">+</span></button>
-                  <a class="card__store" href="https://play.google.com/store/apps/details?id=com.cetasika.cetasikalife" target="_blank" rel="noopener">Google Play ↗</a>
-                  <a class="card__store" href="https://apps.apple.com/app/cetasika-life/id6778315134" target="_blank" rel="noopener">App Store ↗</a>
+                  <button class="card__open" type="button" data-open="dlg-cetasika" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                  <a class="card__store" href="https://play.google.com/store/apps/details?id=com.cetasika.cetasikalife" target="_blank" rel="noopener">Google Play <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+                  <a class="card__store" href="https://apps.apple.com/app/cetasika-life/id6778315134" target="_blank" rel="noopener">App Store <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
                 </div>
               </div>
               <div class="card__media card__media--phones" aria-hidden="true">
@@ -193,7 +246,7 @@
                 <ul class="chips" aria-label="Tech">
                   <li>React 19</li><li>TypeScript</li><li>Node.js</li><li>Playwright</li>
                 </ul>
-                <button class="card__open" type="button" data-open="dlg-taptest" aria-haspopup="dialog">Read case study <span aria-hidden="true">+</span></button>
+                <button class="card__open" type="button" data-open="dlg-taptest" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
               </div>
               <div class="card__media card__media--flow" aria-hidden="true">
                 <ol class="flow">
@@ -213,7 +266,7 @@
                 <p class="card__cat">Collaborative study platform · 2024</p>
                 <h3 class="card__title">Learning Pod</h3>
                 <p class="card__pitch">Students create or join virtual study pods, chat in real time and share study resources.</p>
-                <button class="card__open" type="button" data-open="dlg-pod" aria-haspopup="dialog">Read case study <span aria-hidden="true">+</span></button>
+                <button class="card__open" type="button" data-open="dlg-pod" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
               </div>
             </li>
 
@@ -226,20 +279,20 @@
                 <p class="card__cat">EV charging-station finder · 2024</p>
                 <h3 class="card__title">ChargeMate EV</h3>
                 <p class="card__pitch">Helps EV owners find nearby charging stations on a map — and lets station owners list theirs.</p>
-                <button class="card__open" type="button" data-open="dlg-chargemate" aria-haspopup="dialog">Read case study <span aria-hidden="true">+</span></button>
+                <button class="card__open" type="button" data-open="dlg-chargemate" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
               </div>
             </li>
 
             <!-- JAADU -->
             <li class="card card--lilac" data-reveal>
-              <div class="card__shot">
+              <div class="card__shot card__shot--fit">
                 <img src="./src/assets/images/work/jaadu-900.webp" width="900" height="626" loading="lazy" decoding="async" alt="Two JAADU screens: the voice assistant's listening screen and a space-themed welcome screen." />
               </div>
               <div class="card__text">
                 <p class="card__cat">Android voice assistant · 2023</p>
                 <h3 class="card__title">JAADU</h3>
                 <p class="card__pitch">Runs tasks from voice commands: calls contacts, sets alarms and searches YouTube.</p>
-                <button class="card__open" type="button" data-open="dlg-jaadu" aria-haspopup="dialog">Read case study <span aria-hidden="true">+</span></button>
+                <button class="card__open" type="button" data-open="dlg-jaadu" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
               </div>
             </li>
           </ul>
@@ -249,43 +302,43 @@
             <div class="more__head">
               <h3 class="more__title">More work</h3>
               <div class="more__nav">
-                <button type="button" class="round-btn" data-scroll="-1" aria-label="Previous projects">←</button>
-                <button type="button" class="round-btn" data-scroll="1" aria-label="Next projects">→</button>
+                <button type="button" class="round-btn" data-scroll="-1" aria-label="Previous projects"><svg class="ic" aria-hidden="true"><use href="#i-arrow-l"></use></svg></button>
+                <button type="button" class="round-btn" data-scroll="1" aria-label="Next projects"><svg class="ic ic--r" aria-hidden="true"><use href="#i-arrow-r"></use></svg></button>
               </div>
             </div>
             <ul class="more__row" data-scroller tabindex="0" aria-label="More projects (scrolls sideways)">
               <li>
                 <a class="mini" href="https://one-o-eight-lifestyle-cafe.vercel.app/" target="_blank" rel="noopener">
                   <img src="./src/assets/images/work/one-o-eight-900.webp" width="900" height="519" loading="lazy" decoding="async" alt="One O Eight Lifestyle Cafe homepage." />
-                  <span class="mini__name">One O Eight Lifestyle Cafe <span aria-hidden="true">↗</span></span>
+                  <span class="mini__name">One O Eight Lifestyle Cafe <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></span>
                   <span class="mini__meta">Next.js · TypeScript · Tailwind · Framer Motion · 2026</span>
                 </a>
               </li>
               <li>
                 <a class="mini" href="https://whiskk-avenue.vercel.app/" target="_blank" rel="noopener">
                   <img src="./src/assets/images/work/whiskk-avenue-900.webp" width="900" height="520" loading="lazy" decoding="async" alt="129 Whiskk Avenue homepage with a coffee cup and floating desserts." />
-                  <span class="mini__name">129 Whiskk Avenue <span aria-hidden="true">↗</span></span>
+                  <span class="mini__name">129 Whiskk Avenue <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></span>
                   <span class="mini__meta">Next.js · TypeScript · shadcn/ui · Framer Motion · 2026</span>
                 </a>
               </li>
               <li>
                 <a class="mini" href="https://poc-frontend-gilt.vercel.app/" target="_blank" rel="noopener">
                   <img src="./src/assets/images/work/resource-explorer-900.webp" width="900" height="506" loading="lazy" decoding="async" alt="Resource Explorer search results grouped into videos, articles, papers and blogs." />
-                  <span class="mini__name">Resource Explorer <span aria-hidden="true">↗</span></span>
+                  <span class="mini__name">Resource Explorer <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></span>
                   <span class="mini__meta">React · Express · YouTube Data API · Cheerio · 2024</span>
                 </a>
               </li>
               <li>
                 <a class="mini" href="https://pet-shop-nine-tau.vercel.app/" target="_blank" rel="noopener">
                   <img src="./src/assets/images/work/little-paws-900.webp" width="900" height="476" loading="lazy" decoding="async" alt="Little Paws pet shop homepage." />
-                  <span class="mini__name">Little Paws <span aria-hidden="true">↗</span></span>
+                  <span class="mini__name">Little Paws <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></span>
                   <span class="mini__meta">MERN e-commerce · JWT auth · cart &amp; orders · 2024</span>
                 </a>
               </li>
               <li>
                 <a class="mini" href="https://github.com/VAISHALI-NILE/SereneBeauty" target="_blank" rel="noopener">
                   <img src="./src/assets/images/work/serene-beauty-900.webp" width="900" height="518" loading="lazy" decoding="async" alt="Serene Beauty salon homepage." />
-                  <span class="mini__name">Serene Beauty <span aria-hidden="true">↗</span></span>
+                  <span class="mini__name">Serene Beauty <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></span>
                   <span class="mini__meta">PHP · MySQL · Twilio SMS · online booking · 2024</span>
                 </a>
               </li>
@@ -294,10 +347,10 @@
 
           <div class="sketches" data-reveal>
             <span class="sketches__label">Early experiments:</span>
-            <a href="https://vaishali-nile.github.io/weather-api/" target="_blank" rel="noopener">Weather ↗</a>
-            <a href="https://to-do-six-beige-69.vercel.app/" target="_blank" rel="noopener">To-Do ↗</a>
-            <a href="https://vaishali-nile.github.io/calculator/" target="_blank" rel="noopener">Calculator ↗</a>
-            <a href="https://tic-tac-toe-nine-iota-98.vercel.app/" target="_blank" rel="noopener">Tic-Tac-Toe ↗</a>
+            <a href="https://vaishali-nile.github.io/weather-api/" target="_blank" rel="noopener">Weather <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+            <a href="https://to-do-six-beige-69.vercel.app/" target="_blank" rel="noopener">To-Do <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+            <a href="https://vaishali-nile.github.io/calculator/" target="_blank" rel="noopener">Calculator <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+            <a href="https://tic-tac-toe-nine-iota-98.vercel.app/" target="_blank" rel="noopener">Tic-Tac-Toe <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
           </div>
         </div>
       </section>
@@ -424,10 +477,10 @@
           </div>
 
           <ul class="contact__links" data-reveal>
-            <li><a class="pill-link" href="https://www.linkedin.com/in/vaishali-nile/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-            <li><a class="pill-link" href="https://github.com/VAISHALI-NILE" target="_blank" rel="noopener">GitHub ↗</a></li>
-            <li><a class="pill-link" href="https://vaishali-nile.github.io/portfolio/">Portfolio ↗</a></li>
-            <li><a class="pill-link" href="resume/Vaishali-Nile-Resume.pdf" download>Resume ↓</a></li>
+            <li><a class="pill-link" href="https://www.linkedin.com/in/vaishali-nile/" target="_blank" rel="noopener">LinkedIn <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a></li>
+            <li><a class="pill-link" href="https://github.com/VAISHALI-NILE" target="_blank" rel="noopener">GitHub <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a></li>
+            <li><a class="pill-link" href="https://vaishali-nile.github.io/portfolio/">Portfolio <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a></li>
+            <li><a class="pill-link" href="resume/Vaishali-Nile-Resume.pdf" download>Resume <svg class="ic ic--d" aria-hidden="true"><use href="#i-arrow-d"></use></svg></a></li>
           </ul>
         </div>
       </section>
@@ -436,14 +489,14 @@
     <footer class="site-footer">
       <div class="wrap site-footer__inner">
         <p>© <span data-year>2026</span> Vaishali Nile · Pune, India <span data-local-time></span></p>
-        <a href="#top">Back to top ↑</a>
+        <a href="#top">Back to top <svg class="ic" aria-hidden="true"><use href="#i-arrow-u"></use></svg></a>
       </div>
     </footer>
 
     <!-- ============ Case studies (open as dialogs; full content stays in the page for search engines) ============ -->
     <dialog class="case case--mint" id="dlg-cetasika" aria-labelledby="dlg-cetasika-t">
       <div class="case__inner">
-        <button class="case__close" type="button" data-close aria-label="Close case study">✕</button>
+        <button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
         <p class="card__cat">Mobile app · Meta For Data Technologies</p>
         <h3 class="case__title" id="dlg-cetasika-t">Cetasika</h3>
         <dl class="facts">
@@ -465,8 +518,8 @@
           <li>Performance: profiling renders, virtualizing long lists and memoizing components; debugging production issues with React Native DevTools and device logs</li>
         </ul>
         <p class="case__links">
-          <a class="btn btn--ink btn--sm" href="https://play.google.com/store/apps/details?id=com.cetasika.cetasikalife" target="_blank" rel="noopener">Get it on Google Play ↗</a>
-          <a class="btn btn--ink btn--sm" href="https://apps.apple.com/app/cetasika-life/id6778315134" target="_blank" rel="noopener">Download on the App Store ↗</a>
+          <a class="btn btn--ink btn--sm" href="https://play.google.com/store/apps/details?id=com.cetasika.cetasikalife" target="_blank" rel="noopener">Get it on Google Play <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+          <a class="btn btn--ink btn--sm" href="https://apps.apple.com/app/cetasika-life/id6778315134" target="_blank" rel="noopener">Download on the App Store <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
         </p>
         <p class="case__note">The app's own screens aren't shown here; the store listings have them, and I'm happy to walk through the work in an interview.</p>
       </div>
@@ -474,7 +527,7 @@
 
     <dialog class="case case--cobalt" id="dlg-taptest" aria-labelledby="dlg-taptest-t">
       <div class="case__inner">
-        <button class="case__close" type="button" data-close aria-label="Close case study">✕</button>
+        <button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
         <p class="card__cat">AI-assisted QA automation platform</p>
         <h3 class="case__title" id="dlg-taptest-t">TapTest</h3>
         <dl class="facts">
@@ -503,7 +556,7 @@
 
     <dialog class="case case--sun" id="dlg-pod" aria-labelledby="dlg-pod-t">
       <div class="case__inner">
-        <button class="case__close" type="button" data-close aria-label="Close case study">✕</button>
+        <button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
         <p class="card__cat">Collaborative study platform · 2024 · team of 3</p>
         <h3 class="case__title" id="dlg-pod-t">Learning Pod</h3>
         <img class="case__img" src="./src/assets/images/work/learning-pod-1600.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Learning Pod dashboard showing a sidebar, a greeting, the user's study pods and an Explore Pods section." />
@@ -522,13 +575,13 @@
           <li>Real-time pod chat with Socket.IO</li>
           <li>The resources page</li>
         </ul>
-        <p class="case__links"><a class="btn btn--ink btn--sm" href="https://github.com/VAISHALI-NILE/Learning-pod-frontend" target="_blank" rel="noopener">View code ↗</a></p>
+        <p class="case__links"><a class="btn btn--ink btn--sm" href="https://github.com/VAISHALI-NILE/Learning-pod-frontend" target="_blank" rel="noopener">View code <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a></p>
       </div>
     </dialog>
 
     <dialog class="case case--coral" id="dlg-chargemate" aria-labelledby="dlg-cm-t">
       <div class="case__inner">
-        <button class="case__close" type="button" data-close aria-label="Close case study">✕</button>
+        <button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
         <p class="card__cat">EV charging-station finder · 2024</p>
         <h3 class="case__title" id="dlg-cm-t">ChargeMate EV</h3>
         <img class="case__img" src="./src/assets/images/work/chargemate-1600.webp" width="1600" height="900" loading="lazy" decoding="async" alt="ChargeMate homepage with Find Charger, Business and About us navigation, an illustrated green car at a charging station and the heading EV Charging Stations." />
@@ -547,18 +600,18 @@
           <li>A business flow for station owners to list their charging stations</li>
         </ul>
         <p class="case__links">
-          <a class="btn btn--ink btn--sm" href="https://charge-mate-frontend.vercel.app/" target="_blank" rel="noopener">Live site ↗</a>
-          <a class="btn btn--ghost-ink btn--sm" href="https://github.com/VAISHALI-NILE/ChargeMate-Frontend" target="_blank" rel="noopener">Code ↗</a>
+          <a class="btn btn--ink btn--sm" href="https://charge-mate-frontend.vercel.app/" target="_blank" rel="noopener">Live site <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+          <a class="btn btn--ghost-ink btn--sm" href="https://github.com/VAISHALI-NILE/ChargeMate-Frontend" target="_blank" rel="noopener">Code <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
         </p>
       </div>
     </dialog>
 
     <dialog class="case case--lilac" id="dlg-jaadu" aria-labelledby="dlg-jaadu-t">
       <div class="case__inner">
-        <button class="case__close" type="button" data-close aria-label="Close case study">✕</button>
+        <button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
         <p class="card__cat">Android application · 2023</p>
         <h3 class="case__title" id="dlg-jaadu-t">JAADU</h3>
-        <img class="case__img" src="./src/assets/images/work/jaadu-1600.webp" width="1600" height="1112" loading="lazy" decoding="async" alt="Two JAADU screens on phones: the voice assistant's listening screen and a space-themed welcome screen." />
+        <img class="case__img case__img--fit" src="./src/assets/images/work/jaadu-1600.webp" width="1600" height="1112" loading="lazy" decoding="async" alt="Two JAADU screens on phones: the voice assistant's listening screen and a space-themed welcome screen." />
         <dl class="facts">
           <div><dt>Stack</dt><dd>Java · Android SDK · Firebase Auth</dd></div>
           <div><dt>APIs</dt><dd>Android speech recognition · Text-to-speech · YouTube Data API</dd></div>
@@ -570,7 +623,7 @@
           <li>Searches YouTube through the YouTube Data API</li>
           <li>Google Sign-In through Firebase Auth</li>
         </ul>
-        <p class="case__links"><a class="btn btn--ink btn--sm" href="https://github.com/VAISHALI-NILE/Jaadu" target="_blank" rel="noopener">View code ↗</a></p>
+        <p class="case__links"><a class="btn btn--ink btn--sm" href="https://github.com/VAISHALI-NILE/Jaadu" target="_blank" rel="noopener">View code <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a></p>
       </div>
     </dialog>
 

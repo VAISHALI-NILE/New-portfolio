@@ -2,7 +2,7 @@ import "@fontsource-variable/unbounded/wght.css";
 import "@fontsource-variable/plus-jakarta-sans/wght.css";
 import "./styles/main.css";
 
-import { initBlocks } from "./js/blocks.js";
+import { initStudio } from "./js/studio.js";
 import { initHeader, initMobileMenu, initActiveNav } from "./js/navigation.js";
 import {
   initReveal,
@@ -18,7 +18,7 @@ document.documentElement.classList.add("js");
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-initBlocks(document.querySelector("[data-blocks]"), document.querySelector("[data-remix]"), { reducedMotion });
+initStudio(document.querySelector("[data-studio]"), document.querySelector("[data-studio-next]"), { reducedMotion });
 initHeader(document.querySelector("[data-header]"));
 initMobileMenu();
 initActiveNav();

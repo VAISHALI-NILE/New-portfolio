@@ -18,7 +18,7 @@ hard-code a colour or size elsewhere.
 | `--c-sun` | `#FFCF3A` | Learning Pod card, Sublime job panel, badges |
 | `--c-mint` | `#2ED3A7` | Cetasika card |
 | `--c-lilac` | `#C3B4FF` | About section, JAADU card |
-| `--c-pink` | `#FF9CCF` | Small accents in the hero blocks |
+| `--c-pink` | `#FF9CCF` | Small accents, syntax colours in the hero editor |
 | `--c-ink-2` | `#4A4770` | Secondary text on paper |
 | `--c-live` | `#16A34A` | "Live" status dot only |
 
@@ -69,11 +69,23 @@ is the only colour outside the family, kept because it signals availability. Mea
 | Toolbox | `.stack`, `.tabs`, `.tools` | Category filter using `aria-pressed` |
 | Badge / sticker / chip | `.badge`, `.sticker`, `.chips` | Status and labels |
 
+## Icons, scrollbar, scale
+
+- **Icons**: one inline SVG sprite at the top of `index.html` (24px grid, 2.25 stroke, round caps):
+  arrows, close, plus, check, sparkle. Use `<svg class="ic"><use href="#i-…"/></svg>`; arrows take
+  `ic--ur`, `ic--d` or `ic--r` to nudge in their direction on hover. CSS-drawn marks (ticks,
+  marquee stars) use the same shapes as masks (`--check`, `--sparkle`).
+- **Scrollbar**: rose-to-lilac pill with an ink outline on a paper track; the "More work"
+  scroller gets a slim version. Firefox falls back to `scrollbar-color`.
+- **Scale**: `body { zoom: 0.8 }` from 1100px, `0.9` from 761px, 100% on phones.
+
 ## Motion
 
 - `data-reveal`: fade and rise with a springy ease, staggered between siblings.
-- Hero blocks: "Remix" button re-rolls the shapes; one tile changes every 2.6s while the hero is
-  visible and the tab is active.
+- Hero scene ("Code in, app out"): the editor retypes the `accent` and `value` props every 3.4s
+  while the hero is visible, then the phone re-renders and a "Fast Refresh" toast appears. The
+  "Change the accent" button jumps to the next step. With reduced motion nothing types; the
+  button swaps values instantly.
 - Hover: lifts, tilts and small wiggles, 150–700ms.
 - `prefers-reduced-motion: reduce` zeroes every duration and stops the marquee, auto-shuffle and
   reveals.
@@ -86,4 +98,5 @@ is the only colour outside the family, kept because it signals availability. Mea
    repo), only resized: shown whole in a fixed 16:10 frame with `object-fit: contain`, never cropped.
 3. Work that can't show screens (Cetasika, TapTest) uses an abstract illustration or a flow
    diagram that is clearly not a UI, plus a note saying why.
-4. Decorative art (hero blocks, OG image) is generated from shapes in code.
+4. The hero scene is an illustration built in HTML/CSS (generic UI, no real product screens);
+   the OG image is a capture of it.
