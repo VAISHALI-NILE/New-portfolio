@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vaishali-nile.github.io/portfolio/sitemap.xml
