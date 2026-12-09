@@ -295,8 +295,36 @@
               </div>
             </li>
 
+            <!-- Gossip Girls -->
+            <li class="card card--pink card--wide card--flip" data-reveal>
+              <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/gossip-girls</span><span class="winbar__tag">Full-stack</span></div>
+              <div class="card__body">
+                <div class="card__text">
+                  <p class="card__cat">Digital magazine · full-stack · 2026</p>
+                  <h3 class="card__title">Gossip Girls</h3>
+                  <p class="card__pitch">A Y2K-style digital magazine for celebrity news, culture and the stories that matter — with live news from public publisher feeds, search, bookmarks and a password-protected newsroom.</p>
+                  <ul class="motion-list" aria-label="Highlights">
+                    <li>Live RSS news ingestion</li><li>Newsroom CMS</li><li>Search &amp; filters</li><li>Generated SVG cover art</li>
+                  </ul>
+                  <ul class="chips" aria-label="Tech">
+                    <li>Next.js</li><li>React 19</li><li>PostgreSQL</li><li>Playwright</li><li>Vitest</li>
+                  </ul>
+                  <div class="card__actions">
+                    <button class="card__open" type="button" data-open="dlg-gossip" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                    <a class="card__store" href="https://gossip-girls-sandy.vercel.app/" target="_blank" rel="noopener">Live site <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+                  </div>
+                </div>
+                <div class="card__media card__media--shot">
+                  <div class="card__shot">
+                    <img src="./src/assets/images/work/gossip-girls-900.webp" width="900" height="506" loading="lazy" decoding="async" alt="Gossip Girls homepage: the magazine masthead, section navigation and the headline The world is talking. Are you listening?" />
+                  </div>
+                  <span class="badge badge--motion" aria-hidden="true">Next.js 16</span>
+                </div>
+              </div>
+            </li>
+
             <!-- 129 Whiskk Avenue -->
-            <li class="card card--sun card--wide card--flip" data-reveal>
+            <li class="card card--sun card--wide" data-reveal>
               <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/whiskk-avenue</span><span class="winbar__tag">Motion design</span></div>
               <div class="card__body">
                 <div class="card__text">
@@ -667,6 +695,37 @@
           <li>Playwright end-to-end tests for core user journeys</li>
         </ul>
         <p class="case__note">An internal company tool, so its screens aren't shown here. Still in active development — the flow from automated test run to bug report already works end to end.</p>
+      </div>
+    </dialog>
+
+    <dialog class="case case--pink" id="dlg-gossip" aria-labelledby="dlg-gossip-t">
+      <div class="winbar case__bar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/gossip-girls/case-study.md</span><button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+      <div class="case__inner">
+        <p class="card__cat">Digital magazine · full-stack · 2026</p>
+        <h3 class="case__title" id="dlg-gossip-t">Gossip Girls</h3>
+        <img class="case__img" src="./src/assets/images/work/gossip-girls-1440.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Gossip Girls homepage: the magazine masthead, section navigation and the headline The world is talking. Are you listening?" />
+        <dl class="facts">
+          <div><dt>Stack</dt><dd>Next.js 16 (App Router) · React 19 · JavaScript</dd></div>
+          <div><dt>Data</dt><dd>PostgreSQL · JSON file store fallback</dd></div>
+          <div><dt>Testing</dt><dd>Vitest · Playwright · CI</dd></div>
+          <div><dt>Design</dt><dd>Hand-written CSS design tokens · self-hosted fonts</dd></div>
+        </dl>
+        <p class="case__summary">
+          A Y2K-spirited digital magazine for celebrity news, pop culture, fashion and beauty — and the stories that matter:
+          women's rights, politics, climate and the world.
+        </p>
+        <h4>What I built</h4>
+        <ul class="ticks">
+          <li>Live news: pulls free public RSS/Atom feeds (BBC News, NPR, UN News, The Guardian), sorts stories into sections, tags topics, removes duplicates by URL, GUID and similar headlines, and refreshes on a schedule</li>
+          <li>Editorial rules enforced in code: imported stories are labelled “Reported”, a story can only be marked “Confirmed” if it cites a source (checked on the server), and only a headline, short excerpt and link are kept from publishers</li>
+          <li>A password-protected newsroom to write, schedule and publish stories, choose the cover story and add public corrections</li>
+          <li>Search with section, content-type and date filters; bookmarks saved in the browser; sharing; newsletter sign-up</li>
+          <li>Procedurally drawn SVG cover art for every story — no stock photos</li>
+          <li>SEO: server-rendered pages with incremental regeneration, JSON-LD, canonical URLs and per-article Open Graph images</li>
+          <li>Tests: 62 Vitest unit and integration tests and 23 Playwright end-to-end tests, run in CI on every pull request</li>
+        </ul>
+        <p class="case__links"><a class="btn btn--ink btn--sm" href="https://gossip-girls-sandy.vercel.app/" target="_blank" rel="noopener">Live site <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a></p>
+        <p class="case__note">The screenshot is from the demo edition, which shows clearly labelled sample stories with no real people in them.</p>
       </div>
     </dialog>
 
