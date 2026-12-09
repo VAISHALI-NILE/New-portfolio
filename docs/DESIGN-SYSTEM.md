@@ -1,8 +1,11 @@
-# Design system — "Bold & colourful"
+# Design system — "Retro desktop on grid paper"
 
-Bright, playful and confident: flat colour blocks, thick ink outlines, chunky offset shadows and
-rounded shapes, with a chunky display face for headlines. Every section has its own colour so the
-page reads as a sequence of bold panels. All values live in `src/styles/tokens.css`; don't
+Bright, playful and confident, in the style of the moodboard references (retro OS windows,
+neo-brutalist dev portfolios, doodled landing pages): the page is a sheet of grid paper; content
+sits in **windows** with a title bar (three square buttons, a file path, an optional tag); labels,
+buttons and meta are set in a **monospace**; headlines pair a chunky display face with one
+**italic serif** word; a few hand-drawn **doodles** add warmth. Thick ink outlines and hard offset
+shadows hold it together. All values live in `src/styles/tokens.css`; don't
 hard-code a colour or size elsewhere.
 
 ## Colour
@@ -13,39 +16,44 @@ hard-code a colour or size elsewhere.
 | `--c-ink` | `#17153B` | Text, outlines, shadows, footer |
 | `--c-blush` | `#FFD9EA` | Hero background, OG image and icons (ink text) |
 | `--c-rose` | `#FF5C93` | The hero's single accent: headline highlight, logo mark, marquee stars (ink text, 6.0:1) |
-| `--c-cobalt` | `#2F2BFF` | Mobile menu, TapTest card (white text on it) |
-| `--c-coral` | `#FF6B5B` | Contact section, ChargeMate, Resume button |
+| `--c-violet` | `#6B4EFF` | Contact section, TapTest card, primary CTA, header Resume, mobile menu (white text, 5.1:1) |
+| `--c-lime` | `#C6F24E` | Logo mark, marquee, section tags, terminal, toolbox Frontend chips (ink text, 13.4:1) |
+| `--c-sky` | `#9ED0FF` | Toolbox Tools chips (ink text, 10.7:1) |
+| `--c-coral` | `#FF6B5B` | ChargeMate |
 | `--c-sun` | `#FFCF3A` | Learning Pod card, Sublime job panel, badges |
 | `--c-mint` | `#2ED3A7` | Cetasika card |
-| `--c-lilac` | `#C3B4FF` | About section, JAADU card |
+| `--c-lilac` | `#C3B4FF` | About section (with grid), JAADU card |
 | `--c-pink` | `#FF9CCF` | Small accents, syntax colours in the hero editor |
 | `--c-ink-2` | `#4A4770` | Secondary text on paper |
 | `--c-live` | `#16A34A` | "Live" status dot only |
 
-Text on colour is always ink, except on cobalt and ink (white).
+Text on colour is always ink, except on violet and ink (white).
 
 **Hero palette.** The hero keeps to one colour family so it reads as designed rather than busy:
-blush ground, pink, lilac and rose, anchored by ink and white. Primary CTA, header Resume and
-Menu buttons are ink; the marquee below it is an ink band with rose stars. The green status dot
+blush grid paper with rose, pink and lime accents, anchored by ink and white. The primary CTA and
+header Resume are violet; the marquee below is a lime band with violet stars. The green status dot
 is the only colour outside the family, kept because it signals availability. Measured contrast (WCAG 2.1):
 
 | Pair | Ratio | | Pair | Ratio |
 |---|---|---|---|---|
 | ink / paper | 16.5 | | ink / coral | 6.2 |
 | ink-2 / paper | 8.2 | | ink / mint | 9.1 |
-| white / cobalt | 7.2 | | ink / lilac | 9.4 |
+| white / violet | 5.1 | | ink / lilac | 9.4 |
 | ink / sun | 11.8 | | white / ink | 17.4 |
-| sun / cobalt | 4.9 (large text and marks only) | | ink / pink | 9.0 |
+| ink / lime | 13.4 | | ink / pink | 9.0 |
 | ink / blush | 13.6 | | ink-2 / blush | 6.7 |
 
 ## Type
 
 - **Unbounded Variable** (700–800): hero, section titles, card and case-study titles, logo mark.
   Tight tracking (`-0.03em`). One word per headline may be highlighted with a tilted sun `mark`.
-- **Plus Jakarta Sans Variable**: body, navigation, labels, buttons.
+- **Instrument Serif** italic: one accent word per headline (`.serif`), and the hero highlight.
+- **JetBrains Mono Variable**: section tags (`.kicker`, numbered "01 · …"), buttons, navigation,
+  chips, window title bars, meta lines, footer. Usually uppercase with slight tracking.
+- **Plus Jakarta Sans Variable**: body copy.
 - Fluid scale (`clamp`): `--fs-hero`, `--fs-mega`, `--fs-h2`, `--fs-card`, `--fs-lede`,
   `--fs-body`, `--fs-small`.
-- Both fonts are self-hosted through Fontsource (no third-party requests).
+- All fonts are self-hosted through Fontsource (no third-party requests).
 
 ## Shape & space
 
@@ -58,11 +66,13 @@ is the only colour outside the family, kept because it signals availability. Mea
 
 | Component | Class | Notes |
 |---|---|---|
-| Button | `.btn` + `--sun` / `--coral` / `--ink` / `--ghost-ink` / `--outline-light` / `--sm` | Chunky pill with offset shadow; presses in on click |
+| Window bar | `.winbar` (`__btns`, `__name`, `__tag`) | Title bar on cards, jobs, toolbox, portrait, mini previews (as a URL bar) and dialogs |
+| Doodle | `svg.doodle` + `#d-star` / `#d-squiggle` / `#d-arrow` / `#d-burst` | Decorative only (`aria-hidden`); `--spin`/`--bob` animate when motion is allowed |
+| Button | `.btn` + `--violet` / `--lime` / `--sun` / `--coral` / `--ink` / `--ghost-ink` / `--sm` | Mono uppercase, 10px radius, offset shadow; presses in on click |
 | Round button | `.round-btn` | Scroller arrows, dialog close |
 | Header | `.site-header` | Floating pill; hides on scroll down, returns on scroll up |
 | Marquee | `.marquee` | Tech list strip; only animates when motion is allowed |
-| Project card | `.card` + `--mint/--cobalt/--sun/--coral/--lilac`, `--wide`, `--flip` | Whole card opens a case-study dialog |
+| Project card | `.card` (`.winbar` + `.card__body`) + `--mint/--violet/--sun/--coral/--lilac`, `--wide`, `--flip` | Whole card opens a case-study dialog |
 | Case study | `dialog.case` | Native modal: Escape, backdrop click, focus returns to the card |
 | Mini card | `.mini` | "More work" horizontal scroller with snap points |
 | Job | `.job--ink`, `.job--sun` | Experience panels |
@@ -75,8 +85,8 @@ is the only colour outside the family, kept because it signals availability. Mea
   arrows, close, plus, check, sparkle. Use `<svg class="ic"><use href="#i-…"/></svg>`; arrows take
   `ic--ur`, `ic--d` or `ic--r` to nudge in their direction on hover. CSS-drawn marks (ticks,
   marquee stars) use the same shapes as masks (`--check`, `--sparkle`).
-- **Scrollbar**: rose-to-lilac pill with an ink outline on a paper track; the "More work"
-  scroller gets a slim version. Firefox falls back to `scrollbar-color`.
+- **Scrollbar**: a retro window scrollbar — pink thumb with grip lines on a grid-paper track,
+  lime arrow buttons; the "More work" scroller gets a slim version without arrows. Firefox falls back to `scrollbar-color`.
 - **Scale**: `body { zoom: 0.8 }` from 1100px, `0.9` from 761px, 100% on phones.
 
 ## Motion

@@ -19,7 +19,9 @@
     "vite": "^6.0.7"
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
-    "@fontsource-variable/unbounded": "^5.3.1"
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1"
   }
 }

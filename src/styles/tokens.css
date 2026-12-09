@@ -1,5 +1,5 @@
 /* =====================================================================
-   Design tokens — bold, colour-blocked, playful
+   Design tokens — retro desktop on grid paper: bold, colour-blocked, playful
    Every colour, size, space and motion value in the site comes from here.
    See docs/DESIGN-SYSTEM.md for usage rules.
    ===================================================================== */
@@ -10,7 +10,9 @@
   --c-ink: #17153b;         /* text & dark blocks — deep indigo */
   --c-blush: #ffd9ea;       /* hero background — ink text */
   --c-rose: #ff5c93;        /* hero accent — ink text (6.0:1) */
-  --c-cobalt: #2f2bff;      /* TapTest, mobile menu — white text (7.2:1) */
+  --c-violet: #6b4eff;      /* TapTest, contact, mobile menu — white text (5.1:1) */
+  --c-lime: #c6f24e;        /* logo, marquee, tags — ink text (13.4:1) */
+  --c-sky: #9ed0ff;         /* window title bars, tags — ink text (10.7:1) */
   --c-coral: #ff6b5b;       /* contact, ChargeMate — ink text */
   --c-sun: #ffcf3a;         /* marquee, highlights, Learning Pod — ink text */
   --c-mint: #2ed3a7;        /* Cetasika — ink text */
@@ -27,7 +29,7 @@
   --bg: var(--c-paper);
   --fg: var(--c-ink);
   --fg-muted: var(--c-ink-2);
-  --focus: var(--c-cobalt);
+  --focus: var(--c-violet);
 
   /* ---- Icon masks (same 24px grid and stroke as the inline icon set) ---- */
   --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317153b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
@@ -35,6 +37,8 @@
 
   /* ---- Type ---- */
   --font-display: "Unbounded Variable", "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;   /* italic accents only */
   --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --fs-small: 0.875rem;                                   /* 14 */
@@ -63,13 +67,18 @@
   --gap: clamp(1rem, 0.6rem + 1.4vw, 1.75rem);
 
   /* ---- Shape ---- */
-  --r-s: 10px;
-  --r-m: 20px;
-  --r-l: 32px;
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 14px;
   --r-pill: 999px;
   --border: 2px solid var(--c-ink);
   --pop: 5px 5px 0 var(--c-ink);              /* chunky offset shadow */
   --pop-hover: 8px 8px 0 var(--c-ink);
+
+  /* ---- Paper: the page is a sheet of grid paper ---- */
+  --grid-line: rgb(23 21 59 / 0.07);
+  --grid: linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 28px 28px;
 
   /* ---- Motion ---- */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);

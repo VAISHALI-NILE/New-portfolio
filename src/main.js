@@ -1,5 +1,7 @@
 import "@fontsource-variable/unbounded/wght.css";
 import "@fontsource-variable/plus-jakarta-sans/wght.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./styles/main.css";
 
 import { initStudio } from "./js/studio.js";

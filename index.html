@@ -60,6 +60,10 @@
       <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="d-star" viewBox="0 0 48 48"><path d="M24 4.5c1.6 6.4 3.3 10.6 5.2 13.6 5.4.2 9.9.6 14.1 1.6-4.2 3.6-7.7 6.5-11 9.6 1.4 5.3 2.6 9.9 3.4 14.4-4.4-2.9-8.3-5.4-11.9-7.8-3.9 2.6-7.8 5.1-12.1 7.6 1.1-4.8 2.3-9.3 3.8-14.2C12.4 26.4 8.8 23.5 4.5 20c4.6-1 9.2-1.6 14.2-1.8C20.5 14.6 22.3 10.5 24 4.5Z"/></symbol>
+      <symbol id="d-squiggle" viewBox="0 0 120 24"><path d="M3 14c8-9 14-9 18 0s10 9 18 0 14-9 18 0 10 9 18 0 14-9 18 0 10 9 18 0"/></symbol>
+      <symbol id="d-arrow" viewBox="0 0 100 80"><path d="M6 10c22-6 44 2 46 18 1.5 12-14 16-18 7-4-10 12-17 26-11 15 6 24 22 28 44"/><path d="M76 58l12 11 3-16"/></symbol>
+      <symbol id="d-burst" viewBox="0 0 48 48"><path d="M24 3v11M24 34v11M3 24h11M34 24h11M9 9l8 8M31 31l8 8M39 9l-8 8M17 31l-8 8"/></symbol>
       <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z" fill="currentColor"/></symbol>
     </svg>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -81,7 +85,7 @@
           </ul>
         </nav>
 
-        <a class="btn btn--ink btn--sm site-header__cta" href="resume/Vaishali-Nile-Resume.pdf" download>Resume <svg class="ic ic--d" aria-hidden="true"><use href="#i-arrow-d"></use></svg></a>
+        <a class="btn btn--violet btn--sm site-header__cta" href="resume/Vaishali-Nile-Resume.pdf" download>Resume <svg class="ic ic--d" aria-hidden="true"><use href="#i-arrow-d"></use></svg></a>
 
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
           <span class="menu-toggle__label">Menu</span>
@@ -111,13 +115,14 @@
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="wrap hero__grid">
           <div class="hero__copy">
+            <svg class="doodle doodle--spin hero__star" aria-hidden="true" focusable="false"><use href="#d-star"></use></svg>
             <p class="hero__status" data-reveal>
               <span class="status-dot" aria-hidden="true"></span>
               Frontend &amp; React Native Developer at Meta For Data · Pune, India
             </p>
 
             <h1 class="hero__title" id="hero-title" data-reveal>
-              I build digital products that make complex things feel <mark>simple.</mark>
+              I build digital products that make complex things feel <mark class="serif">simple.</mark>
             </h1>
 
             <p class="hero__lede" data-reveal>
@@ -126,7 +131,7 @@
             </p>
 
             <div class="hero__actions" data-reveal>
-              <a class="btn btn--ink" href="#work">Explore My Work <svg class="ic ic--r" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a>
+              <a class="btn btn--violet" href="#work">Explore My Work <svg class="ic ic--r" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a>
               <a class="btn" href="resume/Vaishali-Nile-Resume.pdf" download>Download Resume <svg class="ic ic--d" aria-hidden="true"><use href="#i-arrow-d"></use></svg></a>
             </div>
 
@@ -189,6 +194,7 @@
               <button class="studio__btn" type="button" data-studio-next>
                 <svg class="ic" aria-hidden="true"><use href="#i-sparkle"></use></svg> Change the accent
               </button>
+              <span class="hero__try" aria-hidden="true"><svg class="doodle" focusable="false"><use href="#d-arrow"></use></svg>try it</span>
               <span>Code in, app out.</span>
             </figcaption>
           </figure>
@@ -209,90 +215,106 @@
       <section class="section work" id="work" aria-labelledby="work-title">
         <div class="wrap">
           <header class="section-head" data-reveal>
-            <p class="kicker">Selected work</p>
-            <h2 class="section-title" id="work-title">Things I've built &amp; shipped</h2>
+            <p class="kicker">01 · Selected work</p>
+            <h2 class="section-title" id="work-title">Things I've built &amp; <span class="serif">shipped</span></h2>
+            <svg class="doodle doodle--bob section-head__doodle" aria-hidden="true" focusable="false"><use href="#d-squiggle"></use></svg>
             <p class="section-lede">Tap a card for the full story.</p>
           </header>
 
           <ul class="cards">
             <!-- Cetasika -->
             <li class="card card--mint card--wide" data-reveal>
-              <div class="card__text">
-                <p class="card__cat">Mobile app · iOS &amp; Android</p>
-                <h3 class="card__title">Cetasika</h3>
-                <p class="card__pitch">A cross-platform healthcare app I develop and maintain, shipped on the Google Play Store and Apple App Store.</p>
-                <ul class="chips" aria-label="Tech">
-                  <li>React Native</li><li>Expo</li><li>TypeScript</li>
-                </ul>
-                <div class="card__actions">
-                  <button class="card__open" type="button" data-open="dlg-cetasika" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
-                  <a class="card__store" href="https://play.google.com/store/apps/details?id=com.cetasika.cetasikalife" target="_blank" rel="noopener">Google Play <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
-                  <a class="card__store" href="https://apps.apple.com/app/cetasika-life/id6778315134" target="_blank" rel="noopener">App Store <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+              <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/cetasika</span><span class="winbar__tag">iOS + Android</span></div>
+              <div class="card__body">
+                <div class="card__text">
+                  <p class="card__cat">Mobile app · iOS &amp; Android</p>
+                  <h3 class="card__title">Cetasika</h3>
+                  <p class="card__pitch">A cross-platform healthcare app I develop and maintain, shipped on the Google Play Store and Apple App Store.</p>
+                  <ul class="chips" aria-label="Tech">
+                    <li>React Native</li><li>Expo</li><li>TypeScript</li>
+                  </ul>
+                  <div class="card__actions">
+                    <button class="card__open" type="button" data-open="dlg-cetasika" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                    <a class="card__store" href="https://play.google.com/store/apps/details?id=com.cetasika.cetasikalife" target="_blank" rel="noopener">Google Play <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+                    <a class="card__store" href="https://apps.apple.com/app/cetasika-life/id6778315134" target="_blank" rel="noopener">App Store <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a>
+                  </div>
                 </div>
-              </div>
-              <div class="card__media card__media--phones" aria-hidden="true">
-                <span class="phone phone--a"><span></span><span></span><span></span></span>
-                <span class="phone phone--b"><span></span><span></span><span></span></span>
-                <span class="badge badge--live">Live on both stores</span>
+                <div class="card__media card__media--phones" aria-hidden="true">
+                  <span class="phone phone--a"><span></span><span></span><span></span></span>
+                  <span class="phone phone--b"><span></span><span></span><span></span></span>
+                  <span class="badge badge--live">Live on both stores</span>
+                </div>
               </div>
             </li>
 
             <!-- TapTest -->
-            <li class="card card--cobalt card--wide card--flip" data-reveal>
-              <div class="card__text">
-                <p class="card__cat">AI-assisted QA automation platform · 2026</p>
-                <h3 class="card__title">TapTest</h3>
-                <p class="card__pitch">Analyses code and docs, generates and runs Playwright tests, triages failures and drafts bug reports — with human approval at each key gate.</p>
-                <ul class="chips" aria-label="Tech">
-                  <li>React 19</li><li>TypeScript</li><li>Node.js</li><li>Playwright</li>
-                </ul>
-                <button class="card__open" type="button" data-open="dlg-taptest" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
-              </div>
-              <div class="card__media card__media--flow" aria-hidden="true">
-                <ol class="flow">
-                  <li>Analyse code</li><li>Plan strategy</li><li>Generate tests</li>
-                  <li>Run Playwright</li><li>Triage failures</li><li>Draft bug reports</li>
-                </ol>
-                <span class="badge badge--sun">In active development</span>
+            <li class="card card--violet card--wide card--flip" data-reveal>
+              <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/taptest</span><span class="winbar__tag">2026</span></div>
+              <div class="card__body">
+                <div class="card__text">
+                  <p class="card__cat">AI-assisted QA automation platform · 2026</p>
+                  <h3 class="card__title">TapTest</h3>
+                  <p class="card__pitch">Analyses code and docs, generates and runs Playwright tests, triages failures and drafts bug reports — with human approval at each key gate.</p>
+                  <ul class="chips" aria-label="Tech">
+                    <li>React 19</li><li>TypeScript</li><li>Node.js</li><li>Playwright</li>
+                  </ul>
+                  <button class="card__open" type="button" data-open="dlg-taptest" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                </div>
+                <div class="card__media card__media--flow" aria-hidden="true">
+                  <ol class="flow">
+                    <li>Analyse code</li><li>Plan strategy</li><li>Generate tests</li>
+                    <li>Run Playwright</li><li>Triage failures</li><li>Draft bug reports</li>
+                  </ol>
+                  <span class="badge badge--sun">In active development</span>
+                </div>
               </div>
             </li>
 
             <!-- Learning Pod -->
             <li class="card card--sun" data-reveal>
-              <div class="card__shot">
-                <img src="./src/assets/images/work/learning-pod-900.webp" width="900" height="506" loading="lazy" decoding="async" alt="Learning Pod dashboard with the user's study pods and an Explore Pods section." />
-              </div>
-              <div class="card__text">
-                <p class="card__cat">Collaborative study platform · 2024</p>
-                <h3 class="card__title">Learning Pod</h3>
-                <p class="card__pitch">Students create or join virtual study pods, chat in real time and share study resources.</p>
-                <button class="card__open" type="button" data-open="dlg-pod" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+              <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/learning-pod</span><span class="winbar__tag">2024</span></div>
+              <div class="card__body">
+                <div class="card__shot">
+                  <img src="./src/assets/images/work/learning-pod-900.webp" width="900" height="506" loading="lazy" decoding="async" alt="Learning Pod dashboard with the user's study pods and an Explore Pods section." />
+                </div>
+                <div class="card__text">
+                  <p class="card__cat">Collaborative study platform · 2024</p>
+                  <h3 class="card__title">Learning Pod</h3>
+                  <p class="card__pitch">Students create or join virtual study pods, chat in real time and share study resources.</p>
+                  <button class="card__open" type="button" data-open="dlg-pod" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                </div>
               </div>
             </li>
 
             <!-- ChargeMate -->
             <li class="card card--coral" data-reveal>
-              <div class="card__shot">
-                <img src="./src/assets/images/work/chargemate-900.webp" width="900" height="506" loading="lazy" decoding="async" alt="ChargeMate homepage: an illustrated green car at a charging station under the heading EV Charging Stations." />
-              </div>
-              <div class="card__text">
-                <p class="card__cat">EV charging-station finder · 2024</p>
-                <h3 class="card__title">ChargeMate EV</h3>
-                <p class="card__pitch">Helps EV owners find nearby charging stations on a map — and lets station owners list theirs.</p>
-                <button class="card__open" type="button" data-open="dlg-chargemate" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+              <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/chargemate-ev</span><span class="winbar__tag">2024</span></div>
+              <div class="card__body">
+                <div class="card__shot">
+                  <img src="./src/assets/images/work/chargemate-900.webp" width="900" height="506" loading="lazy" decoding="async" alt="ChargeMate homepage: an illustrated green car at a charging station under the heading EV Charging Stations." />
+                </div>
+                <div class="card__text">
+                  <p class="card__cat">EV charging-station finder · 2024</p>
+                  <h3 class="card__title">ChargeMate EV</h3>
+                  <p class="card__pitch">Helps EV owners find nearby charging stations on a map — and lets station owners list theirs.</p>
+                  <button class="card__open" type="button" data-open="dlg-chargemate" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                </div>
               </div>
             </li>
 
             <!-- JAADU -->
             <li class="card card--lilac" data-reveal>
-              <div class="card__shot card__shot--fit">
-                <img src="./src/assets/images/work/jaadu-900.webp" width="900" height="626" loading="lazy" decoding="async" alt="Two JAADU screens: the voice assistant's listening screen and a space-themed welcome screen." />
-              </div>
-              <div class="card__text">
-                <p class="card__cat">Android voice assistant · 2023</p>
-                <h3 class="card__title">JAADU</h3>
-                <p class="card__pitch">Runs tasks from voice commands: calls contacts, sets alarms and searches YouTube.</p>
-                <button class="card__open" type="button" data-open="dlg-jaadu" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+              <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/jaadu</span><span class="winbar__tag">2023</span></div>
+              <div class="card__body">
+                <div class="card__shot card__shot--fit">
+                  <img src="./src/assets/images/work/jaadu-900.webp" width="900" height="626" loading="lazy" decoding="async" alt="Two JAADU screens: the voice assistant's listening screen and a space-themed welcome screen." />
+                </div>
+                <div class="card__text">
+                  <p class="card__cat">Android voice assistant · 2023</p>
+                  <h3 class="card__title">JAADU</h3>
+                  <p class="card__pitch">Runs tasks from voice commands: calls contacts, sets alarms and searches YouTube.</p>
+                  <button class="card__open" type="button" data-open="dlg-jaadu" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                </div>
               </div>
             </li>
           </ul>
@@ -309,6 +331,7 @@
             <ul class="more__row" data-scroller tabindex="0" aria-label="More projects (scrolls sideways)">
               <li>
                 <a class="mini" href="https://one-o-eight-lifestyle-cafe.vercel.app/" target="_blank" rel="noopener">
+                  <span class="winbar" aria-hidden="true"><span class="winbar__btns"><i></i><i></i><i></i></span><span class="winbar__name mini__url">one-o-eight-lifestyle-cafe.vercel.app</span></span>
                   <img src="./src/assets/images/work/one-o-eight-900.webp" width="900" height="519" loading="lazy" decoding="async" alt="One O Eight Lifestyle Cafe homepage." />
                   <span class="mini__name">One O Eight Lifestyle Cafe <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></span>
                   <span class="mini__meta">Next.js · TypeScript · Tailwind · Framer Motion · 2026</span>
@@ -316,6 +339,7 @@
               </li>
               <li>
                 <a class="mini" href="https://whiskk-avenue.vercel.app/" target="_blank" rel="noopener">
+                  <span class="winbar" aria-hidden="true"><span class="winbar__btns"><i></i><i></i><i></i></span><span class="winbar__name mini__url">whiskk-avenue.vercel.app</span></span>
                   <img src="./src/assets/images/work/whiskk-avenue-900.webp" width="900" height="520" loading="lazy" decoding="async" alt="129 Whiskk Avenue homepage with a coffee cup and floating desserts." />
                   <span class="mini__name">129 Whiskk Avenue <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></span>
                   <span class="mini__meta">Next.js · TypeScript · shadcn/ui · Framer Motion · 2026</span>
@@ -323,6 +347,7 @@
               </li>
               <li>
                 <a class="mini" href="https://poc-frontend-gilt.vercel.app/" target="_blank" rel="noopener">
+                  <span class="winbar" aria-hidden="true"><span class="winbar__btns"><i></i><i></i><i></i></span><span class="winbar__name mini__url">poc-frontend-gilt.vercel.app</span></span>
                   <img src="./src/assets/images/work/resource-explorer-900.webp" width="900" height="506" loading="lazy" decoding="async" alt="Resource Explorer search results grouped into videos, articles, papers and blogs." />
                   <span class="mini__name">Resource Explorer <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></span>
                   <span class="mini__meta">React · Express · YouTube Data API · Cheerio · 2024</span>
@@ -330,6 +355,7 @@
               </li>
               <li>
                 <a class="mini" href="https://pet-shop-nine-tau.vercel.app/" target="_blank" rel="noopener">
+                  <span class="winbar" aria-hidden="true"><span class="winbar__btns"><i></i><i></i><i></i></span><span class="winbar__name mini__url">pet-shop-nine-tau.vercel.app</span></span>
                   <img src="./src/assets/images/work/little-paws-900.webp" width="900" height="476" loading="lazy" decoding="async" alt="Little Paws pet shop homepage." />
                   <span class="mini__name">Little Paws <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></span>
                   <span class="mini__meta">MERN e-commerce · JWT auth · cart &amp; orders · 2024</span>
@@ -337,6 +363,7 @@
               </li>
               <li>
                 <a class="mini" href="https://github.com/VAISHALI-NILE/SereneBeauty" target="_blank" rel="noopener">
+                  <span class="winbar" aria-hidden="true"><span class="winbar__btns"><i></i><i></i><i></i></span><span class="winbar__name mini__url">github.com/VAISHALI-NILE/SereneBeauty</span></span>
                   <img src="./src/assets/images/work/serene-beauty-900.webp" width="900" height="518" loading="lazy" decoding="async" alt="Serene Beauty salon homepage." />
                   <span class="mini__name">Serene Beauty <svg class="ic ic--ur" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></span>
                   <span class="mini__meta">PHP · MySQL · Twilio SMS · online booking · 2024</span>
@@ -359,45 +386,51 @@
       <section class="section experience" id="experience" aria-labelledby="exp-title">
         <div class="wrap">
           <header class="section-head" data-reveal>
-            <p class="kicker">Experience</p>
-            <h2 class="section-title" id="exp-title">Where I've been building</h2>
+            <p class="kicker">02 · Experience</p>
+            <h2 class="section-title" id="exp-title">Where I've been <span class="serif">building</span></h2>
           </header>
 
           <ol class="jobs">
             <li class="job job--ink" data-reveal>
-              <div class="job__top">
-                <span class="job__when">Mar 2025 — Now</span>
-                <span class="job__where">Pune</span>
+              <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/experience/meta-for-data</span><span class="winbar__tag">Current</span></div>
+              <div class="job__body">
+                <div class="job__top">
+                  <span class="job__when">Mar 2025 — Now</span>
+                  <span class="job__where">Pune</span>
+                </div>
+                <h3 class="job__company">Meta For Data Technologies</h3>
+                <p class="job__role">Frontend Developer (React Native &amp; React.js)</p>
+                <p class="job__summary">
+                  Cross-platform mobile and web products, owning features from Figma and requirements through API
+                  integration, testing and release.
+                </p>
+                <ul class="job__list">
+                  <li><strong>Cetasika</strong> — React Native &amp; Expo healthcare app on both stores: EAS Build and EAS Update releases, offline handling and performance work</li>
+                  <li><strong>Clara.ai</strong> — product UI revamp; Agent Studio modules (Knowledge Base UI, Live Monitor, multi-agent workflows); Playwright automation for user flows</li>
+                  <li><strong>Web</strong> — React.js and Next.js dashboards, SEO-optimized Next.js sites, and a no-code workflow automation product</li>
+                  <li><strong>TapTest</strong> — React 19 client and Node.js/Express features for an AI-assisted QA platform</li>
+                  <li><strong>Delivery</strong> — Git code reviews, CI/CD pipelines and deployment workflows in an Agile team</li>
+                </ul>
               </div>
-              <h3 class="job__company">Meta For Data Technologies</h3>
-              <p class="job__role">Frontend Developer (React Native &amp; React.js)</p>
-              <p class="job__summary">
-                Cross-platform mobile and web products, owning features from Figma and requirements through API
-                integration, testing and release.
-              </p>
-              <ul class="job__list">
-                <li><strong>Cetasika</strong> — React Native &amp; Expo healthcare app on both stores: EAS Build and EAS Update releases, offline handling and performance work</li>
-                <li><strong>Clara.ai</strong> — product UI revamp; Agent Studio modules (Knowledge Base UI, Live Monitor, multi-agent workflows); Playwright automation for user flows</li>
-                <li><strong>Web</strong> — React.js and Next.js dashboards, SEO-optimized Next.js sites, and a no-code workflow automation product</li>
-                <li><strong>TapTest</strong> — React 19 client and Node.js/Express features for an AI-assisted QA platform</li>
-                <li><strong>Delivery</strong> — Git code reviews, CI/CD pipelines and deployment workflows in an Agile team</li>
-              </ul>
             </li>
 
             <li class="job job--sun" data-reveal>
-              <div class="job__top">
-                <span class="job__when">Jun 2024 — Jan 2025</span>
-                <span class="job__where">Chh. Sambhajinagar</span>
+              <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/experience/sublime-technologies</span><span class="winbar__tag">Internship</span></div>
+              <div class="job__body">
+                <div class="job__top">
+                  <span class="job__when">Jun 2024 — Jan 2025</span>
+                  <span class="job__where">Chh. Sambhajinagar</span>
+                </div>
+                <h3 class="job__company">Sublime Technologies</h3>
+                <p class="job__role">Frontend Developer Intern</p>
+                <p class="job__summary">
+                  Responsive interfaces with React.js, HTML, CSS and JavaScript for ERP and business applications.
+                </p>
+                <ul class="job__list">
+                  <li><strong>ERP</strong> — admin panels, dashboards and management modules</li>
+                  <li><strong>Travel platform</strong> — dynamic UI components and booking workflows with REST APIs</li>
+                </ul>
               </div>
-              <h3 class="job__company">Sublime Technologies</h3>
-              <p class="job__role">Frontend Developer Intern</p>
-              <p class="job__summary">
-                Responsive interfaces with React.js, HTML, CSS and JavaScript for ERP and business applications.
-              </p>
-              <ul class="job__list">
-                <li><strong>ERP</strong> — admin panels, dashboards and management modules</li>
-                <li><strong>Travel platform</strong> — dynamic UI components and booking workflows with REST APIs</li>
-              </ul>
             </li>
           </ol>
 
@@ -413,15 +446,19 @@
       <section class="section about" id="about" aria-labelledby="about-title">
         <div class="wrap about__grid">
           <div class="about__photo" data-reveal>
-            <img src="./src/assets/images/about/portrait-560.webp" width="560" height="560" loading="lazy" decoding="async" alt="Portrait of Vaishali Nile." />
+            <div class="about__win">
+              <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">me.webp</span></div>
+              <img src="./src/assets/images/about/portrait-560.webp" width="560" height="560" loading="lazy" decoding="async" alt="Portrait of Vaishali Nile." />
+            </div>
+            <svg class="doodle doodle--spin about__star" aria-hidden="true" focusable="false"><use href="#d-star"></use></svg>
             <span class="sticker sticker--a">Pune, IN</span>
             <span class="sticker sticker--b">Web + Mobile</span>
             <span class="sticker sticker--c">Ships to stores</span>
           </div>
 
           <div class="about__text" data-reveal>
-            <p class="kicker">About me</p>
-            <h2 class="section-title" id="about-title">Complex ideas, intuitive experiences</h2>
+            <p class="kicker">03 · About me</p>
+            <h2 class="section-title" id="about-title">Complex ideas, <span class="serif">intuitive</span> experiences</h2>
             <p>
               I'm a frontend and React Native developer with 2+ years of experience (including my internship),
               building cross-platform mobile and web products with React Native, Expo, React.js, Next.js and
@@ -435,30 +472,33 @@
           </div>
 
           <div class="stack" id="stack" data-reveal>
-            <h3 class="stack__title">My toolbox</h3>
-            <div class="tabs" role="group" aria-label="Filter tools by category" data-stack-tabs>
-              <button type="button" aria-pressed="true" data-filter="all">All</button>
-              <button type="button" aria-pressed="false" data-filter="fe">Frontend</button>
-              <button type="button" aria-pressed="false" data-filter="mo">Mobile</button>
-              <button type="button" aria-pressed="false" data-filter="db">State &amp; Data</button>
-              <button type="button" aria-pressed="false" data-filter="be">Backend &amp; DB</button>
-              <button type="button" aria-pressed="false" data-filter="qa">Testing</button>
-              <button type="button" aria-pressed="false" data-filter="tl">Tools &amp; AI</button>
+            <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/toolbox.json</span><span class="winbar__tag">Filter by category</span></div>
+            <div class="stack__body">
+              <h3 class="stack__title">My toolbox</h3>
+              <div class="tabs" role="group" aria-label="Filter tools by category" data-stack-tabs>
+                <button type="button" aria-pressed="true" data-filter="all">All</button>
+                <button type="button" aria-pressed="false" data-filter="fe">Frontend</button>
+                <button type="button" aria-pressed="false" data-filter="mo">Mobile</button>
+                <button type="button" aria-pressed="false" data-filter="db">State &amp; Data</button>
+                <button type="button" aria-pressed="false" data-filter="be">Backend &amp; DB</button>
+                <button type="button" aria-pressed="false" data-filter="qa">Testing</button>
+                <button type="button" aria-pressed="false" data-filter="tl">Tools &amp; AI</button>
+              </div>
+              <ul class="tools" data-stack-list aria-live="polite">
+                <li data-cat="fe">React.js</li><li data-cat="fe">Next.js</li><li data-cat="fe">TypeScript</li><li data-cat="fe">JavaScript (ES6+)</li>
+                <li data-cat="fe">React Hooks</li><li data-cat="fe">HTML5</li><li data-cat="fe">CSS3</li><li data-cat="fe">Tailwind CSS</li><li data-cat="fe">Material UI</li>
+                <li data-cat="mo">React Native</li><li data-cat="mo">Expo SDK</li><li data-cat="mo">Expo Router</li><li data-cat="mo">Expo Development Builds</li>
+                <li data-cat="mo">EAS Build</li><li data-cat="mo">EAS Update</li><li data-cat="mo">New Architecture</li><li data-cat="mo">Native modules</li>
+                <li data-cat="db">Redux Toolkit</li><li data-cat="db">Zustand</li><li data-cat="db">TanStack Query</li><li data-cat="db">Context API</li>
+                <li data-cat="db">REST APIs</li><li data-cat="db">GraphQL</li><li data-cat="db">AsyncStorage</li>
+                <li data-cat="be">Node.js</li><li data-cat="be">Express.js</li><li data-cat="be">MongoDB</li><li data-cat="be">PostgreSQL</li><li data-cat="be">SQL</li>
+                <li data-cat="qa">Playwright</li><li data-cat="qa">Vitest</li><li data-cat="qa">Jest</li><li data-cat="qa">React Native Testing Library</li>
+                <li data-cat="qa">Chrome DevTools</li><li data-cat="qa">React Native DevTools</li>
+                <li data-cat="tl">Git</li><li data-cat="tl">GitHub</li><li data-cat="tl">GitLab</li><li data-cat="tl">CI/CD</li><li data-cat="tl">Docker</li>
+                <li data-cat="tl">Linux (RHCSA)</li><li data-cat="tl">Android Studio</li><li data-cat="tl">Xcode</li><li data-cat="tl">Postman</li><li data-cat="tl">Figma</li>
+                <li data-cat="tl">Claude Code</li><li data-cat="tl">Cursor</li>
+              </ul>
             </div>
-            <ul class="tools" data-stack-list aria-live="polite">
-              <li data-cat="fe">React.js</li><li data-cat="fe">Next.js</li><li data-cat="fe">TypeScript</li><li data-cat="fe">JavaScript (ES6+)</li>
-              <li data-cat="fe">React Hooks</li><li data-cat="fe">HTML5</li><li data-cat="fe">CSS3</li><li data-cat="fe">Tailwind CSS</li><li data-cat="fe">Material UI</li>
-              <li data-cat="mo">React Native</li><li data-cat="mo">Expo SDK</li><li data-cat="mo">Expo Router</li><li data-cat="mo">Expo Development Builds</li>
-              <li data-cat="mo">EAS Build</li><li data-cat="mo">EAS Update</li><li data-cat="mo">New Architecture</li><li data-cat="mo">Native modules</li>
-              <li data-cat="db">Redux Toolkit</li><li data-cat="db">Zustand</li><li data-cat="db">TanStack Query</li><li data-cat="db">Context API</li>
-              <li data-cat="db">REST APIs</li><li data-cat="db">GraphQL</li><li data-cat="db">AsyncStorage</li>
-              <li data-cat="be">Node.js</li><li data-cat="be">Express.js</li><li data-cat="be">MongoDB</li><li data-cat="be">PostgreSQL</li><li data-cat="be">SQL</li>
-              <li data-cat="qa">Playwright</li><li data-cat="qa">Vitest</li><li data-cat="qa">Jest</li><li data-cat="qa">React Native Testing Library</li>
-              <li data-cat="qa">Chrome DevTools</li><li data-cat="qa">React Native DevTools</li>
-              <li data-cat="tl">Git</li><li data-cat="tl">GitHub</li><li data-cat="tl">GitLab</li><li data-cat="tl">CI/CD</li><li data-cat="tl">Docker</li>
-              <li data-cat="tl">Linux (RHCSA)</li><li data-cat="tl">Android Studio</li><li data-cat="tl">Xcode</li><li data-cat="tl">Postman</li><li data-cat="tl">Figma</li>
-              <li data-cat="tl">Claude Code</li><li data-cat="tl">Cursor</li>
-            </ul>
           </div>
         </div>
       </section>
@@ -466,14 +506,19 @@
       <!-- ============ Contact ============ -->
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="wrap">
-          <p class="kicker" data-reveal>Contact</p>
-          <h2 class="contact__title" id="contact-title" data-reveal>Have an interesting problem to solve?</h2>
+          <p class="kicker" data-reveal>04 · Contact</p>
+          <h2 class="contact__title" id="contact-title" data-reveal>Have an interesting problem to <span class="serif">solve?</span></h2>
           <p class="contact__sub" data-reveal>Let's connect.</p>
 
-          <div class="contact__mail" data-reveal>
-            <a class="contact__email" href="mailto:vaishalinile896@gmail.com">vaishalinile896@gmail.com</a>
-            <button class="btn btn--ink btn--sm" type="button" data-copy="vaishalinile896@gmail.com"><span data-copy-label>Copy email</span></button>
-            <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+          <svg class="doodle doodle--spin contact__burst" aria-hidden="true" focusable="false"><use href="#d-burst"></use></svg>
+          <div class="contact__win" data-reveal>
+            <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">new-message.txt</span><span class="winbar__tag">Pune · IST</span></div>
+            <div class="contact__mail">
+              <span class="contact__to">To:</span>
+              <a class="contact__email" href="mailto:vaishalinile896@gmail.com">vaishalinile896@gmail.com</a>
+              <button class="btn btn--ink btn--sm" type="button" data-copy="vaishalinile896@gmail.com"><span data-copy-label>Copy email</span></button>
+              <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+            </div>
           </div>
 
           <ul class="contact__links" data-reveal>
@@ -489,14 +534,15 @@
     <footer class="site-footer">
       <div class="wrap site-footer__inner">
         <p>© <span data-year>2026</span> Vaishali Nile · Pune, India <span data-local-time></span></p>
+        <p class="site-footer__built">Hand-built with HTML, CSS &amp; JavaScript · Vite</p>
         <a href="#top">Back to top <svg class="ic" aria-hidden="true"><use href="#i-arrow-u"></use></svg></a>
       </div>
     </footer>
 
     <!-- ============ Case studies (open as dialogs; full content stays in the page for search engines) ============ -->
     <dialog class="case case--mint" id="dlg-cetasika" aria-labelledby="dlg-cetasika-t">
+      <div class="winbar case__bar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/cetasika/case-study.md</span><button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
       <div class="case__inner">
-        <button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
         <p class="card__cat">Mobile app · Meta For Data Technologies</p>
         <h3 class="case__title" id="dlg-cetasika-t">Cetasika</h3>
         <dl class="facts">
@@ -525,9 +571,9 @@
       </div>
     </dialog>
 
-    <dialog class="case case--cobalt" id="dlg-taptest" aria-labelledby="dlg-taptest-t">
+    <dialog class="case case--violet" id="dlg-taptest" aria-labelledby="dlg-taptest-t">
+      <div class="winbar case__bar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/taptest/case-study.md</span><button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
       <div class="case__inner">
-        <button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
         <p class="card__cat">AI-assisted QA automation platform</p>
         <h3 class="case__title" id="dlg-taptest-t">TapTest</h3>
         <dl class="facts">
@@ -555,8 +601,8 @@
     </dialog>
 
     <dialog class="case case--sun" id="dlg-pod" aria-labelledby="dlg-pod-t">
+      <div class="winbar case__bar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/learning-pod/case-study.md</span><button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
       <div class="case__inner">
-        <button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
         <p class="card__cat">Collaborative study platform · 2024 · team of 3</p>
         <h3 class="case__title" id="dlg-pod-t">Learning Pod</h3>
         <img class="case__img" src="./src/assets/images/work/learning-pod-1600.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Learning Pod dashboard showing a sidebar, a greeting, the user's study pods and an Explore Pods section." />
@@ -580,8 +626,8 @@
     </dialog>
 
     <dialog class="case case--coral" id="dlg-chargemate" aria-labelledby="dlg-cm-t">
+      <div class="winbar case__bar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/chargemate-ev/case-study.md</span><button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
       <div class="case__inner">
-        <button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
         <p class="card__cat">EV charging-station finder · 2024</p>
         <h3 class="case__title" id="dlg-cm-t">ChargeMate EV</h3>
         <img class="case__img" src="./src/assets/images/work/chargemate-1600.webp" width="1600" height="900" loading="lazy" decoding="async" alt="ChargeMate homepage with Find Charger, Business and About us navigation, an illustrated green car at a charging station and the heading EV Charging Stations." />
@@ -607,8 +653,8 @@
     </dialog>
 
     <dialog class="case case--lilac" id="dlg-jaadu" aria-labelledby="dlg-jaadu-t">
+      <div class="winbar case__bar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/jaadu/case-study.md</span><button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
       <div class="case__inner">
-        <button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
         <p class="card__cat">Android application · 2023</p>
         <h3 class="case__title" id="dlg-jaadu-t">JAADU</h3>
         <img class="case__img case__img--fit" src="./src/assets/images/work/jaadu-1600.webp" width="1600" height="1112" loading="lazy" decoding="async" alt="Two JAADU screens on phones: the voice assistant's listening screen and a space-themed welcome screen." />
