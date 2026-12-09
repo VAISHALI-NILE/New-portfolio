@@ -336,6 +336,41 @@
   transform: rotate(90deg);
 }
 
+.card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  margin-top: auto;
+  padding-top: var(--s-3);
+}
+
+.card__actions .card__open {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* sits above the card's click overlay so it opens the store, not the dialog */
+.card__store {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: var(--border);
+  border-radius: var(--r-pill);
+  background: var(--c-white);
+  font-weight: 800;
+  font-size: var(--fs-small);
+  box-shadow: 3px 3px 0 var(--c-ink);
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+.card__store:hover {
+  transform: translate(-1px, -1px) rotate(-2deg);
+}
+
 /* the whole card is clickable via the button */
 .card__open::after {
   content: "";
