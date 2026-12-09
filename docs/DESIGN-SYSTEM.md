@@ -16,9 +16,9 @@ hard-code a colour or size elsewhere.
 | `--c-ink` | `#17153B` | Text, outlines, shadows, footer |
 | `--c-blush` | `#FFD9EA` | Hero background, OG image and icons (ink text) |
 | `--c-rose` | `#FF5C93` | The hero's single accent: headline highlight, logo mark, marquee stars (ink text, 6.0:1) |
-| `--c-violet` | `#6B4EFF` | Contact section, TapTest card, primary CTA, header Resume, mobile menu (white text, 5.1:1) |
+| `--c-violet` | `#6B4EFF` | Contact section, AI QA platform card, primary CTA, header Resume, mobile menu (white text, 5.1:1) |
 | `--c-lime` | `#C6F24E` | Logo mark, marquee, section tags, terminal, toolbox Frontend chips (ink text, 13.4:1) |
-| `--c-sky` | `#9ED0FF` | Toolbox Tools chips (ink text, 10.7:1) |
+| `--c-sky` | `#9ED0FF` | Metaflow.ai card, toolbox Tools chips (ink text, 10.7:1) |
 | `--c-coral` | `#FF6B5B` | ChargeMate |
 | `--c-sun` | `#FFCF3A` | Learning Pod card, Sublime job panel, badges |
 | `--c-mint` | `#2ED3A7` | Cetasika card |
@@ -72,7 +72,7 @@ is the only colour outside the family, kept because it signals availability. Mea
 | Round button | `.round-btn` | Scroller arrows, dialog close |
 | Header | `.site-header` | Floating pill; hides on scroll down, returns on scroll up |
 | Marquee | `.marquee` | Tech list strip; only animates when motion is allowed |
-| Project card | `.card` (`.winbar` + `.card__body`) + `--mint/--violet/--sun/--coral/--lilac`, `--wide`, `--flip` | Whole card opens a case-study dialog |
+| Project card | `.card` (`.winbar` + `.card__body`) + `--mint/--sky/--violet/--sun/--coral/--lilac`, `--wide`, `--flip` | Whole card opens a case-study dialog |
 | Case study | `dialog.case` | Native modal: Escape, backdrop click, focus returns to the card |
 | Mini card | `.mini` | "More work" horizontal scroller with snap points |
 | Job | `.job--ink`, `.job--sun` | Experience panels |
@@ -106,7 +106,7 @@ is the only colour outside the family, kept because it signals availability. Mea
    `scripts/optimize_images.py <portfolio>/v1/img`). No AI-generated UI, logos or client work.
 2. Screenshots are the exact images from the previous portfolio (`v1/img` in the `portfolio`
    repo), only resized: shown whole in a fixed 16:10 frame with `object-fit: contain`, never cropped.
-3. Work that can't show screens (Cetasika, TapTest) uses an abstract illustration or a flow
+3. Work that can't show screens (Cetasika, Metaflow.ai, the AI QA platform) uses an abstract illustration or a flow
    diagram that is clearly not a UI, plus a note saying why.
 4. The hero scene is an illustration built in HTML/CSS (generic UI, no real product screens);
    the OG image is a capture of it.

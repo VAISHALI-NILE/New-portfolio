@@ -247,18 +247,43 @@
               </div>
             </li>
 
-            <!-- TapTest -->
-            <li class="card card--violet card--wide card--flip" data-reveal>
-              <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/taptest</span><span class="winbar__tag">2026</span></div>
+            <!-- Metaflow.ai -->
+            <li class="card card--sky card--wide card--flip" data-reveal>
+              <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/metaflow-ai</span><span class="winbar__tag">Meta For Data</span></div>
               <div class="card__body">
                 <div class="card__text">
-                  <p class="card__cat">AI-assisted QA automation platform · 2026</p>
-                  <h3 class="card__title">TapTest</h3>
+                  <p class="card__cat">No-code workflow automation · Meta For Data</p>
+                  <h3 class="card__title">Metaflow.ai</h3>
+                  <p class="card__pitch">A no-code workflow automation product. I build its frontend features: connectors, triggers, activities and audit logs.</p>
+                  <ul class="chips" aria-label="Areas">
+                    <li>Connectors</li><li>Triggers</li><li>Activities</li><li>Audit logs</li>
+                  </ul>
+                  <button class="card__open" type="button" data-open="dlg-metaflow" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                </div>
+                <!-- abstract diagram of a workflow — not a screen from the product -->
+                <div class="card__media card__media--wf" aria-hidden="true">
+                  <ol class="wf">
+                    <li class="wf__node wf__node--trigger"><b>Trigger</b><span>When an event arrives</span></li>
+                    <li class="wf__node"><b>Activity</b><span>Transform the data</span></li>
+                    <li class="wf__node wf__node--conn"><b>Connector</b><span>Send to another app</span></li>
+                  </ol>
+                  <div class="wf__log"><b>Audit log</b><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            </li>
+
+            <!-- AI QA Automation Platform -->
+            <li class="card card--violet card--wide" data-reveal>
+              <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/ai-qa-platform</span><span class="winbar__tag">2026</span></div>
+              <div class="card__body">
+                <div class="card__text">
+                  <p class="card__cat">Meta For Data · 2026 – present</p>
+                  <h3 class="card__title card__title--long">AI QA Automation Platform</h3>
                   <p class="card__pitch">Analyses code and docs, generates and runs Playwright tests, triages failures and drafts bug reports — with human approval at each key gate.</p>
                   <ul class="chips" aria-label="Tech">
                     <li>React 19</li><li>TypeScript</li><li>Node.js</li><li>Playwright</li>
                   </ul>
-                  <button class="card__open" type="button" data-open="dlg-taptest" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                  <button class="card__open" type="button" data-open="dlg-qa" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
                 </div>
                 <div class="card__media card__media--flow" aria-hidden="true">
                   <ol class="flow">
@@ -266,22 +291,6 @@
                     <li>Run Playwright</li><li>Triage failures</li><li>Draft bug reports</li>
                   </ol>
                   <span class="badge badge--sun">In active development</span>
-                </div>
-              </div>
-            </li>
-
-            <!-- Learning Pod -->
-            <li class="card card--sun" data-reveal>
-              <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/learning-pod</span><span class="winbar__tag">2024</span></div>
-              <div class="card__body">
-                <div class="card__shot">
-                  <img src="./src/assets/images/work/learning-pod-900.webp" width="900" height="506" loading="lazy" decoding="async" alt="Learning Pod dashboard with the user's study pods and an Explore Pods section." />
-                </div>
-                <div class="card__text">
-                  <p class="card__cat">Collaborative study platform · 2024</p>
-                  <h3 class="card__title">Learning Pod</h3>
-                  <p class="card__pitch">Students create or join virtual study pods, chat in real time and share study resources.</p>
-                  <button class="card__open" type="button" data-open="dlg-pod" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
                 </div>
               </div>
             </li>
@@ -314,6 +323,22 @@
                   <h3 class="card__title">JAADU</h3>
                   <p class="card__pitch">Runs tasks from voice commands: calls contacts, sets alarms and searches YouTube.</p>
                   <button class="card__open" type="button" data-open="dlg-jaadu" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                </div>
+              </div>
+            </li>
+
+            <!-- Learning Pod -->
+            <li class="card card--sun" data-reveal>
+              <div class="winbar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/learning-pod</span><span class="winbar__tag">2024</span></div>
+              <div class="card__body">
+                <div class="card__shot">
+                  <img src="./src/assets/images/work/learning-pod-900.webp" width="900" height="506" loading="lazy" decoding="async" alt="Learning Pod dashboard with the user's study pods and an Explore Pods section." />
+                </div>
+                <div class="card__text">
+                  <p class="card__cat">Collaborative study platform · 2024</p>
+                  <h3 class="card__title">Learning Pod</h3>
+                  <p class="card__pitch">Students create or join virtual study pods, chat in real time and share study resources.</p>
+                  <button class="card__open" type="button" data-open="dlg-pod" aria-haspopup="dialog">Read case study <svg class="ic" aria-hidden="true"><use href="#i-plus"></use></svg></button>
                 </div>
               </div>
             </li>
@@ -407,8 +432,9 @@
                 <ul class="job__list">
                   <li><strong>Cetasika</strong> — React Native &amp; Expo healthcare app on both stores: EAS Build and EAS Update releases, offline handling and performance work</li>
                   <li><strong>Clara.ai</strong> — product UI revamp; Agent Studio modules (Knowledge Base UI, Live Monitor, multi-agent workflows); Playwright automation for user flows</li>
-                  <li><strong>Web</strong> — React.js and Next.js dashboards, SEO-optimized Next.js sites, and a no-code workflow automation product</li>
-                  <li><strong>TapTest</strong> — React 19 client and Node.js/Express features for an AI-assisted QA platform</li>
+                  <li><strong>Metaflow.ai</strong> — frontend features for a no-code workflow automation product: connectors, triggers, activities and audit logs</li>
+                  <li><strong>Web</strong> — React.js and Next.js dashboards and SEO-optimized Next.js sites</li>
+                  <li><strong>AI QA Automation Platform</strong> — React 19 client and Node.js/Express features for an AI-assisted QA platform</li>
                   <li><strong>Delivery</strong> — Git code reviews, CI/CD pipelines and deployment workflows in an Agile team</li>
                 </ul>
               </div>
@@ -571,11 +597,36 @@
       </div>
     </dialog>
 
-    <dialog class="case case--violet" id="dlg-taptest" aria-labelledby="dlg-taptest-t">
-      <div class="winbar case__bar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/taptest/case-study.md</span><button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <dialog class="case case--sky" id="dlg-metaflow" aria-labelledby="dlg-metaflow-t">
+      <div class="winbar case__bar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/metaflow-ai/case-study.md</span><button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
       <div class="case__inner">
-        <p class="card__cat">AI-assisted QA automation platform</p>
-        <h3 class="case__title" id="dlg-taptest-t">TapTest</h3>
+        <p class="card__cat">No-code workflow automation · Meta For Data Technologies</p>
+        <h3 class="case__title" id="dlg-metaflow-t">Metaflow.ai</h3>
+        <dl class="facts">
+          <div><dt>Product</dt><dd>No-code workflow automation</dd></div>
+          <div><dt>My role</dt><dd>Frontend features</dd></div>
+          <div><dt>Company</dt><dd>Meta For Data Technologies</dd></div>
+        </dl>
+        <p class="case__summary">
+          A no-code product for building automated workflows. I develop frontend features across the parts users
+          build and monitor their workflows with.
+        </p>
+        <h4>What I work on</h4>
+        <ul class="ticks">
+          <li>Connectors</li>
+          <li>Triggers</li>
+          <li>Activities</li>
+          <li>Audit logs</li>
+        </ul>
+        <p class="case__note">This is company work, so its screens aren't shown here. I'm happy to walk through it in an interview.</p>
+      </div>
+    </dialog>
+
+    <dialog class="case case--violet" id="dlg-qa" aria-labelledby="dlg-qa-t">
+      <div class="winbar case__bar"><span class="winbar__btns" aria-hidden="true"><i></i><i></i><i></i></span><span class="winbar__name">~/work/ai-qa-platform/case-study.md</span><button class="case__close" type="button" data-close aria-label="Close case study"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+      <div class="case__inner">
+        <p class="card__cat">Meta For Data Technologies · 2026 – present</p>
+        <h3 class="case__title" id="dlg-qa-t">AI QA Automation Platform</h3>
         <dl class="facts">
           <div><dt>Frontend</dt><dd>React 19 · TypeScript · Vite · Zustand · React Router</dd></div>
           <div><dt>Backend</dt><dd>Node.js · Express · MongoDB · PostgreSQL</dd></div>

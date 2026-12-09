@@ -10,9 +10,9 @@
   --c-ink: #17153b;         /* text & dark blocks — deep indigo */
   --c-blush: #ffd9ea;       /* hero background — ink text */
   --c-rose: #ff5c93;        /* hero accent — ink text (6.0:1) */
-  --c-violet: #6b4eff;      /* TapTest, contact, mobile menu — white text (5.1:1) */
+  --c-violet: #6b4eff;      /* AI QA card, contact, mobile menu — white text (5.1:1) */
   --c-lime: #c6f24e;        /* logo, marquee, tags — ink text (13.4:1) */
-  --c-sky: #9ed0ff;         /* window title bars, tags — ink text (10.7:1) */
+  --c-sky: #9ed0ff;         /* Metaflow.ai card, toolbox chips — ink text (10.7:1) */
   --c-coral: #ff6b5b;       /* contact, ChargeMate — ink text */
   --c-sun: #ffcf3a;         /* marquee, highlights, Learning Pod — ink text */
   --c-mint: #2ed3a7;        /* Cetasika — ink text */

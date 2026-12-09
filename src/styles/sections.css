@@ -593,6 +593,7 @@
 .card--sun { --card-bg: var(--c-sun); }
 .card--coral { --card-bg: var(--c-coral); }
 .card--lilac { --card-bg: var(--c-lilac); }
+.card--sky { --card-bg: var(--c-sky); }
 .card--violet { --card-bg: var(--c-violet); --card-fg: var(--c-white); --focus: var(--c-sun); }
 
 .card__body {
@@ -649,6 +650,10 @@
   font-weight: 500;
   line-height: 1.5;
   max-width: 32rem;
+}
+
+.card--wide .card__title--long {
+  font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3.2rem);
 }
 
 .card--wide .card__pitch {
@@ -836,7 +841,92 @@
   bottom: 5%;
 }
 
-/* ---- TapTest: pipeline ---- */
+/* ---- Metaflow.ai: an abstract workflow (trigger → activity → connector, with an audit log) ---- */
+
+.card__media--wf {
+  display: grid;
+  gap: var(--s-5);
+  padding: clamp(1rem, 2vw, 1.75rem);
+  border: var(--border);
+  border-radius: var(--r-m);
+  background: var(--grid), var(--c-white);
+}
+
+.wf {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.wf__node {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  width: min(100%, 17rem);
+  padding: 0.75em 1em;
+  border: var(--border);
+  border-radius: var(--r-m);
+  background: var(--c-paper);
+  box-shadow: 3px 3px 0 var(--c-ink);
+}
+
+.wf__node:nth-child(2) { margin-left: 18%; max-width: 82%; background: var(--c-sun); }
+.wf__node:nth-child(3) { margin-left: 36%; max-width: 64%; }
+
+.wf__node b {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.wf__node span {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.wf__node--trigger { background: var(--c-lime); }
+.wf__node--conn { background: var(--c-pink); }
+
+/* dashed connector between steps */
+.wf__node:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 2rem;
+  top: 100%;
+  width: 18%;
+  min-width: 3rem;
+  height: calc(var(--s-6) + 4px);
+  border-left: 2px dashed var(--c-ink);
+  border-bottom: 2px dashed var(--c-ink);
+  border-bottom-left-radius: 10px;
+}
+
+.wf__log {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55em 0.8em;
+  border: 2px dashed var(--c-ink);
+  border-radius: var(--r-s);
+  background: var(--c-white);
+}
+
+.wf__log b {
+  margin-right: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.wf__log i {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 99px;
+  background: rgb(23 21 59 / 0.18);
+}
+
+/* ---- AI QA platform: pipeline ---- */
 
 .card__media--flow {
   display: flex;
@@ -900,7 +990,7 @@
     grid-column: span 2;
   }
 
-  .card--lilac {
+  .cards > .card:last-child {
     grid-column: span 2;
   }
 }
@@ -911,7 +1001,7 @@
   }
 
   .card--wide,
-  .card--lilac {
+  .cards > .card:last-child {
     grid-column: auto;
   }
 
@@ -924,6 +1014,7 @@
   }
 
   .card__media--flow,
+  .card__media--wf,
   .card__media--phones {
     order: -1;
   }
@@ -1528,6 +1619,7 @@
 .case--sun { --case-bg: var(--c-sun); }
 .case--coral { --case-bg: var(--c-coral); }
 .case--lilac { --case-bg: var(--c-lilac); }
+.case--sky { --case-bg: var(--c-sky); }
 .case--violet { --case-bg: var(--c-violet); --case-fg: var(--c-white); --focus: var(--c-lime); }
 
 .case__bar {
