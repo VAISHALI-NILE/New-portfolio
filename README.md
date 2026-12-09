@@ -58,9 +58,21 @@ docs/DESIGN-SYSTEM.md      tokens, grid, components, motion, imagery rules
 
 ## Deploy
 
-`.github/workflows/deploy.yml` lints, builds, smoke-tests and publishes `dist/` to GitHub Pages
-on every push to `main`. One-time setup: **Settings → Pages → Source: GitHub Actions**.
+The live site is **https://vaishali-nile.github.io/portfolio/**, served by GitHub Pages from the
+`master` branch of the `portfolio` repository. That repo holds the built output at its root, and
+the previous portfolio unchanged in `v1/` (https://vaishali-nile.github.io/portfolio/v1/).
 
-A repository named `New-portfolio` is served at `/New-portfolio/`. To keep the existing
-`/portfolio/` URL, either deploy this code from the `portfolio` repository (copy it in, or rename
-the repositories), or publish `dist/` there.
+To publish changes:
+
+```bash
+git clone https://github.com/VAISHALI-NILE/portfolio ../portfolio   # once
+scripts/deploy-to-portfolio.sh ../portfolio   # lint, build, test, then sync dist/ (v1/ is kept)
+cd ../portfolio && git add -A && git commit -m "Update site" && git push
+```
+
+The script also copies the resume to `resume/VAISHALI-NILE.pdf`, the path the old site used, so
+links already shared keep working. A backup of the old `master` is on branch
+`backup/old-portfolio-2026-12`.
+
+`.github/workflows/deploy.yml` can instead deploy this repo with GitHub Actions (it would be
+served at `/New-portfolio/`); it is not used for the live site.
