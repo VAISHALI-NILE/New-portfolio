@@ -600,6 +600,7 @@
 .card--lilac { --card-bg: var(--c-lilac); }
 .card--sky { --card-bg: var(--c-sky); }
 .card--pink { --card-bg: var(--c-pink); }
+.card--lime { --card-bg: var(--c-lime); }
 .card--violet { --card-bg: var(--c-violet); --card-fg: var(--c-white); --focus: var(--c-sun); }
 
 .card__body {
@@ -1688,6 +1689,7 @@
 .case--lilac { --case-bg: var(--c-lilac); }
 .case--sky { --case-bg: var(--c-sky); }
 .case--pink { --case-bg: var(--c-pink); }
+.case--lime { --case-bg: var(--c-lime); }
 .case--violet { --case-bg: var(--c-violet); --case-fg: var(--c-white); --focus: var(--c-lime); }
 
 .case__bar {

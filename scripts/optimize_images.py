@@ -10,15 +10,17 @@ from PIL import Image
 
 SRC = Path(sys.argv[1] if len(sys.argv) > 1 else "src-images")
 OUT = Path(__file__).resolve().parent.parent / "src" / "assets" / "images"
+# Not in MAP (taken from the live sites, not the old portfolio):
+#   chargemate-{900,1440}   ChargeMate-Frontend repo docs/screenshots (desktop-home top 1440x810, desktop-stations)
+#   serene-beauty-{900,1440} https://serenebeauty.site.je/ homepage at 1440x810
+#   gossip-girls-{900,1440}  gossip-girls repo docs/screenshots/desktop-home.png, top 1440x810
 MAP = {
     "work/learning-pod": "pr-5-img.png",
-    "work/chargemate": "pr-2-img.png",
     "work/jaadu": "pr-4-img.png",
     "work/one-o-eight": "pr-10-img.png",
     "work/whiskk-avenue": "pr-9-img.png",
     "work/resource-explorer": "pr-8-img.png",
     "work/little-paws": "Screenshot (1679).png",
-    "work/serene-beauty": "pr-1-img.png",
 }
 WIDTHS = (900, 1600)
 # Screenshots are used exactly as they appear in the old portfolio repo's
